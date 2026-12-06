@@ -5,7 +5,6 @@ import { ResultsLogProvider } from '../../context/ResultsLogContext';
 import { AssessmentAnswersProvider } from '../../context/AssessmentAnswersContext';
 import { MyWeekProvider } from '../../context/MyWeekContext';
 
-// Sends signed-out visitors to the login page; loads the user's data for everyone else
 export function RequireAuth() {
   const { user } = useAuth();
   const location = useLocation();

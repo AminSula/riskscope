@@ -11,7 +11,6 @@ import { RiskRing } from '../../components/RiskRing';
 import { Icon } from '../../components/Icon';
 import styles from './HomePage.module.scss';
 
-// A closer look at sleep: the result, your usual hours and one tip; or an invite to take the check
 export function SleepSpotlight() {
   const { t } = useTranslation();
   const config = ASSESSMENTS_BY_KEY.sleep;
@@ -19,7 +18,6 @@ export function SleepSpotlight() {
   const { answers } = useAssessmentAnswers();
   const { profile } = useUserProfile();
 
-  // Not taken yet: a short invite
   if (!result) {
     return (
       <section className={`${styles.card} ${styles.sleep}`} aria-labelledby="sleep-title">

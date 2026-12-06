@@ -13,12 +13,10 @@ public class AnswersController {
 
     private final AssessmentAnswersRepository repository;
 
-    // Spring passes in the repository
     public AnswersController(AssessmentAnswersRepository repository) {
         this.repository = repository;
     }
 
-    /** Every assessment's saved answers: { "diabetes": { answers, calculated }, "heart": {...} } */
     @GetMapping
     @Transactional(readOnly = true)
     public Map<String, AnswersDto> getAll(@AuthenticationPrincipal Long userId) {
@@ -29,7 +27,6 @@ public class AnswersController {
         return result;
     }
 
-    /** Creates or replaces the answers of one assessment. */
     @PutMapping("/{key}")
     @Transactional
     public AnswersDto save(@AuthenticationPrincipal Long userId,

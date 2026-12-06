@@ -1,4 +1,3 @@
-// Albanian texts for the diabetes check (AUSDRISK).
 import type { diabetes as En } from '../en/diabetes';
 
 export const diabetes: typeof En = {

@@ -5,7 +5,6 @@ import { PreferencesProvider } from '../../context/PreferencesContext';
 import { RANGES } from '../../models/user-profile';
 import { NumberInput } from './NumberInput';
 
-// Renders the input with the given units saved as the device setting
 function renderInput(units: 'metric' | 'imperial', props: Partial<Parameters<typeof NumberInput>[0]> = {}) {
   localStorage.setItem('units', JSON.stringify(units));
   const onChange = vi.fn();

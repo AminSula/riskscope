@@ -15,7 +15,6 @@ type HeartForm = {
 
 const defaultForm: HeartForm = { family: '', bp: '', chol: '', activity: '', diabetes: '', diet: '' };
 
-// Texts live in i18n/<lang>/heart.ts
 const QUESTIONS: QuestionDef[] = [
   { field: 'family', fact: 'familyHeart', icon: 'family', options: opts({ no: 0, yes: 4 }) },
   { field: 'bp', icon: 'heart-pulse', options: opts({ no: 0, yes: 3 }) },
@@ -25,7 +24,6 @@ const QUESTIONS: QuestionDef[] = [
   { field: 'diet', icon: 'apple', options: opts({ yes: 0, no: 2 }) },
 ];
 
-// Points for age
 function agePoints(age: number | null): number {
   const a = age ?? 0;
   if (a < 45) return 0;
@@ -34,7 +32,6 @@ function agePoints(age: number | null): number {
   return 10;
 }
 
-// Points for BMI
 function bmiPoints(bmi: number): number {
   if (!bmi || bmi < 25) return 0;
   if (bmi < 30) return 2;
@@ -42,12 +39,10 @@ function bmiPoints(bmi: number): number {
   return 6;
 }
 
-// Advice for the band; the moderate band lists only the points that apply to you
 function HeartAdvice({ tierKey, total, form, profile, details }: AdviceProps<HeartForm>) {
   const { t } = useTranslation();
   const bmi = bmiOf(profile);
   const smokes = profile.smokingStatus === 'current' || profile.smokingStatus === 'quit-recent';
-  // Shorthand for one advice text
   const a = (k: string) => t(`assess.heart.advice.${k}`);
 
   switch (tierKey) {
@@ -87,7 +82,6 @@ export const heart = defineAssessment<HeartForm>({
   questions: QUESTIONS,
   profileFields: ['age', 'weight-height', 'smoking'],
   maxScore: 40,
-  // Adds up age, smoking, BMI and the answers
   computeTotal: (f, profile) =>
     agePoints(profile.age) +
     (profile.smokingStatus === 'current' || profile.smokingStatus === 'quit-recent' ? 5 : 0) +
@@ -99,7 +93,6 @@ export const heart = defineAssessment<HeartForm>({
     { key: 'high', max: Infinity, gaugeTier: 'high' },
   ],
   Advice: HeartAdvice,
-  // Picks tips that match the answers
   tips: (f) => [
     ...(f.activity === 'no' ? ['activity'] : []),
     ...(f.diet === 'no' ? ['diet'] : []),

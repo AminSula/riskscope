@@ -11,21 +11,17 @@ import styles from './Wizard.module.scss';
 interface WizardIntroProps {
   engine: AssessmentEngine;
   stepCount: number;
-  /** Some answers are already in, so the button says Continue. */
   started: boolean;
-  /** Questions whose lasting answer is on the profile. */
   knownFields: string[];
   askAgain: boolean;
   onAskAgain: (value: boolean) => void;
   onStart: () => void;
 }
 
-// True on devices with a mouse or trackpad (and so usually a keyboard)
 function hasKeyboard() {
   return window.matchMedia?.('(hover: hover)').matches ?? false;
 }
 
-// The page before the questions: how long it takes, how it works and what we already know
 export function WizardIntro({
   engine,
   stepCount,
@@ -41,7 +37,6 @@ export function WizardIntro({
   const minutes = Math.max(1, Math.ceil(stepCount / 4));
   const title = started ? 'wizard.continueTitle' : 'wizard.title';
 
-  // Shared profile answers and lasting answers this check will reuse
   const known = [
     ...config.profileFields
       .filter((f) => isProfileFieldAnswered(profile, f))
@@ -108,7 +103,6 @@ export function WizardIntro({
 
       <div className={styles.nav}>
         <span />
-        {/* Focused for keyboard users; on touch screens focus would only draw an outline */}
         <button type="button" className="btn btn--primary" onClick={onStart} autoFocus={hasKeyboard()}>
           {t(started ? 'wizard.continue' : 'wizard.start')}
           <Icon name="arrow-right" size={18} />

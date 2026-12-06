@@ -4,11 +4,9 @@ import { calendarDaysSince } from './date';
 
 export interface DueCheck {
   config: AssessmentConfig<AssessmentForm>;
-  /** Days since the last result. */
   days: number;
 }
 
-// The checks whose last result is older than their re-check interval, most overdue first
 export function dueChecks(
   assessments: AssessmentConfig<AssessmentForm>[],
   log: ResultsLog,

@@ -12,23 +12,17 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
-/**
- * Turns errors into a small JSON body: { "message": "..." }.
- * The React app shows that message to the user (for example on the login page).
- */
 @RestControllerAdvice
 public class ApiExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
 
-    // Errors we throw on purpose (404, 409, ...): keep their status and message
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, String>> handleStatus(ResponseStatusException e) {
         String message = e.getReason() != null ? e.getReason() : e.getStatusCode().toString();
         return ResponseEntity.status(e.getStatusCode()).body(Map.of("message", message));
     }
 
-    /** @Valid failed on a request body: report the first problem. */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handleInvalid(MethodArgumentNotValidException e) {
         String message = e.getBindingResult().getFieldErrors().stream()
@@ -38,16 +32,12 @@ public class ApiExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", message));
     }
 
-    /** The body wasn't valid JSON, or a value had the wrong type. */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, String>> handleUnreadable(HttpMessageNotReadableException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", "Invalid request body."));
     }
 
-    /**
-     * Anything else. Spring's own errors (unknown URL = 404, wrong method = 405, ...) keep their status;
-     * a real bug becomes a 500 with a general message, and the details go to the log, not to the user.
-     */
+    // Spring errors keep their status; real bugs become a 500 and go to the log
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleOther(Exception e) {
         if (e instanceof ErrorResponse er) {

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-// Every icon as SVG shapes on a 24x24 grid, looked up by name
 const ICONS: Record<string, ReactNode> = {
   calendar: (
     <>
@@ -403,7 +402,6 @@ interface IconProps {
   size?: number;
 }
 
-// Draws one icon in the current text colour
 export function Icon({ name, size = 18 }: IconProps) {
   return (
     <svg

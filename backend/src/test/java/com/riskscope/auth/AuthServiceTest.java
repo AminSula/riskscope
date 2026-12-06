@@ -20,7 +20,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.server.ResponseStatusException;
 
-/** AuthService with a fake (mocked) user table and the real BCrypt. */
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
 
@@ -30,12 +29,10 @@ class AuthServiceTest {
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     private final JwtService jwt = new JwtService("a-test-secret-that-is-at-least-32-bytes-long", 30);
 
-    // Builds the service under test with the mocks
     private AuthService service() {
         return new AuthService(users, encoder, jwt);
     }
 
-    // A saved user with an id, as the database would return it
     private User savedUser(String username, String password) {
         User user = new User(username, encoder.encode(password));
         ReflectionTestUtils.setField(user, "id", 5L);

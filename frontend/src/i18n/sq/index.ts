@@ -9,7 +9,6 @@ import { migraine } from './migraine';
 import { allergy } from './allergy';
 import { cold } from './cold';
 
-// All Albanian texts, in the same shape as English (TypeScript reports any missing key)
 export const sq: Translations = {
   ...ui,
   plan,

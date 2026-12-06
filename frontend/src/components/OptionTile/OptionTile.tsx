@@ -5,11 +5,9 @@ interface OptionTileProps {
   label: string;
   selected: boolean;
   onSelect: () => void;
-  /** Number key shown on the tile (the wizard listens for number keys). */
   shortcut?: number;
 }
 
-// One answer you can pick
 export function OptionTile({ label, selected, onSelect, shortcut }: OptionTileProps) {
   return (
     <button

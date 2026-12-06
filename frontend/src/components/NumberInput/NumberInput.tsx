@@ -7,58 +7,47 @@ import { cmToFeetInches, feetInchesToCm, fromDisplay, toDisplay, unitFor } from 
 import styles from './NumberInput.module.scss';
 
 interface NumberInputProps {
-  /** The stored value, always metric. */
   value: number | null;
   onChange: (value: number | null) => void;
-  /** Allowed values, metric. */
   range: NumberRange;
-  /** Length or weight: shown in the user's units. Leave out for plain numbers (age). */
   measure?: Measure;
-  /** A typical value (metric), shown as the placeholder. */
   example?: number;
   label?: string;
-  /** Used for screen readers when there is no visible label. */
   ariaLabel?: string;
   autoFocus?: boolean;
-  /** Show a height as feet + inches in imperial units. */
   feetInches?: boolean;
 }
 
-// Reads a typed number, accepting "72,5" as well as "72.5"
+// Accepts "72,5" as well as "72.5"
 function parse(raw: string): number | null {
   if (raw.trim() === '') return null;
   const n = Number(raw.replace(',', '.'));
   return Number.isFinite(n) ? n : NaN;
 }
 
-// A number box with its unit; converts between metric (stored) and the units the user picked
 export function NumberInput(props: NumberInputProps) {
   const { units } = usePreferences();
   if (props.feetInches && units === 'imperial') return <FeetInchesInput {...props} />;
   return <SingleInput {...props} />;
 }
 
-// One number box
 function SingleInput({ value, onChange, range, measure, example, label, ariaLabel, autoFocus }: NumberInputProps) {
   const { t } = useTranslation();
   const { units } = usePreferences();
   const id = useId();
 
-  // Stored value → what the user sees
   const show = (v: number | null) => (v === null ? '' : String(measure ? toDisplay(v, measure, units) : v));
   // What the user typed is kept as text, so "7" on the way to "72" isn't rounded or reformatted
   const [draft, setDraft] = useState(() => show(value));
   const [touched, setTouched] = useState(false);
   const emitted = useRef({ value, units });
 
-  // Shows the new value when it changes from outside, or when the units change
   useEffect(() => {
     if (emitted.current.value === value && emitted.current.units === units) return;
     emitted.current = { value, units };
     setDraft(show(value));
   }, [value, units]);
 
-  // Converts what was typed to metric and passes it up
   const change = (raw: string) => {
     setDraft(raw);
     const n = parse(raw);
@@ -107,11 +96,9 @@ function SingleInput({ value, onChange, range, measure, example, label, ariaLabe
   );
 }
 
-// Height as two boxes: feet and inches
 function FeetInchesInput({ value, onChange, range, label, autoFocus }: NumberInputProps) {
   const { t } = useTranslation();
   const id = useId();
-  // Stored cm → the feet and inches boxes
   const split = (v: number | null) => {
     if (v === null) return { ft: '', inch: '' };
     const { ft, inch } = cmToFeetInches(v);
@@ -121,14 +108,12 @@ function FeetInchesInput({ value, onChange, range, label, autoFocus }: NumberInp
   const [touched, setTouched] = useState(false);
   const emitted = useRef(value);
 
-  // Shows the new value when it changes from outside
   useEffect(() => {
     if (emitted.current === value) return;
     emitted.current = value;
     setDraft(split(value));
   }, [value]);
 
-  // Turns feet + inches into cm and passes it up
   const change = (next: { ft: string; inch: string }) => {
     setDraft(next);
     const ft = parse(next.ft);
@@ -194,7 +179,6 @@ interface FieldProps {
   children: ReactNode;
 }
 
-// Label, the input(s) and the "enter a value between…" hint
 function Field({ id, label, invalid, hint, children }: FieldProps) {
   return (
     <div className={invalid ? `${styles.field} ${styles.invalid}` : styles.field}>

@@ -12,11 +12,9 @@ const W = 320;
 const H = 96;
 const PAD = 8;
 
-// A small line of the overall risk over time, with the latest value large; links to History
 export function OverallTrend() {
   const { t, i18n } = useTranslation();
   const { log } = useResultsLog();
-  // The last 12 days with results, so the line stays readable
   const points = overallSeries(ASSESSMENTS, log).slice(-12);
   const [hover, setHover] = useState<number | null>(null);
   if (points.length === 0) return null;
@@ -24,9 +22,7 @@ export function OverallTrend() {
   const first = points[0];
   const last = points[points.length - 1];
   const change = last.value - first.value;
-  // Formats a date in the current language
   const date = (iso: string) => formatDate(iso, i18n.language);
-  // Spreads the points across the width; a higher risk sits higher (0..100% fills the height)
   const xy = points.map((p, i) => ({
     x: PAD + (points.length === 1 ? (W - PAD * 2) / 2 : (i / (points.length - 1)) * (W - PAD * 2)),
     y: H - PAD - (p.value / 100) * (H - PAD * 2),
@@ -74,7 +70,6 @@ export function OverallTrend() {
           aria-label={t('home.trend.chart', { count: points.length, from: first.value, value: last.value })}
           onPointerLeave={(e) => e.pointerType === 'mouse' && setHover(null)}
         >
-          {/* Faint guide lines at 0%, 50% and 100% */}
           {[0, 0.5, 1].map((f) => (
             <line
               key={f}
@@ -97,7 +92,6 @@ export function OverallTrend() {
               vectorEffect="non-scaling-stroke"
             />
           )}
-          {/* Wide invisible strips make each point easy to hover, or to tap on a phone */}
           {xy.map((p, i) => {
             const half = (W - PAD * 2) / Math.max(1, points.length - 1) / 2;
             return (

@@ -7,8 +7,7 @@ import { AppShell } from './components/AppShell';
 import { LoginPage } from './pages/LoginPage';
 import { HomePage } from './pages/HomePage';
 
-// The other pages load the first time they are opened, so the app starts faster on a phone.
-// (Angular: loadComponent in the routes.) AppShell shows a placeholder while one loads.
+// Pages load on first visit, so the app starts faster
 const ChecksPage = lazy(() => import('./pages/ChecksPage').then((m) => ({ default: m.ChecksPage })));
 const HistoryPage = lazy(() => import('./pages/HistoryPage').then((m) => ({ default: m.HistoryPage })));
 const PlanPage = lazy(() => import('./pages/PlanPage').then((m) => ({ default: m.PlanPage })));
@@ -16,17 +15,6 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage').then((m) => ({ defa
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const AssessmentRoute = lazy(() => import('./pages/AssessmentPage').then((m) => ({ default: m.AssessmentRoute })));
 
-/**
- * The app's providers and pages:
- *   /login               LoginPage
- *   /                    HomePage         ┐
- *   /checks              ChecksPage       │
- *   /history             HistoryPage      │
- *   /plan                PlanPage         │
- *   /profile             ProfilePage      ├ signed in only, inside the sidebar layout
- *   /settings            SettingsPage     │
- *   /assessments/:key    AssessmentRoute  ┘
- */
 export default function App() {
   return (
     <PreferencesProvider>

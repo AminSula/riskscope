@@ -18,24 +18,21 @@ public class ResultsController {
 
     private final ResultService resultService;
 
-    // Spring passes in the service
     public ResultsController(ResultService resultService) {
         this.resultService = resultService;
     }
 
-    // Latest result + short history of every check
     @GetMapping
     public Map<String, DiseaseLog> log(@AuthenticationPrincipal Long userId) {
         return resultService.log(userId);
     }
 
-    // Every result, newest first (history page)
     @GetMapping("/history")
     public List<HistoryEntry> history(@AuthenticationPrincipal Long userId) {
         return resultService.history(userId);
     }
 
-    // Saves a new calculation (the user pressed "Calculate")
+    // Saves a new calculation
     @PostMapping("/{key}")
     @ResponseStatus(HttpStatus.CREATED)
     public ResultEntry record(@AuthenticationPrincipal Long userId,
@@ -45,14 +42,12 @@ public class ResultsController {
         return resultService.record(userId, key, body);
     }
 
-    // Deletes one result
     @DeleteMapping("/{id:\\d+}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal Long userId, @PathVariable("id") Long id) {
         resultService.delete(userId, id);
     }
 
-    // Deletes all results of one check
     @DeleteMapping("/by-key/{key}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteAllOf(@AuthenticationPrincipal Long userId, @PathVariable("key") String key) {

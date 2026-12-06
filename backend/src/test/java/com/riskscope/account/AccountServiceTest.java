@@ -22,7 +22,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
 
-/** AccountService with mocked repositories. */
 @ExtendWith(MockitoExtension.class)
 class AccountServiceTest {
 
@@ -35,7 +34,6 @@ class AccountServiceTest {
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    // Builds the service under test with the mocks
     private AccountService service() {
         return new AccountService(users, profiles, answers, results, profileService, resultService, encoder);
     }

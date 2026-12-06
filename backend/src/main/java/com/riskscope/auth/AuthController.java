@@ -15,7 +15,6 @@ public class AuthController {
 
     private final AuthService authService;
 
-    // Spring passes in the service
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
@@ -33,7 +32,6 @@ public class AuthController {
         return authService.login(body.username(), body.password());
     }
 
-    /** React calls this on startup to check that the saved token still works. */
     @GetMapping("/me")
     public MeResponse me(@AuthenticationPrincipal Long userId) {
         return new MeResponse(authService.usernameOf(userId));

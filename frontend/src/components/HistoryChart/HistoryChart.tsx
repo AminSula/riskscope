@@ -11,15 +11,12 @@ const H = 96;
 const PAD_X = 10;
 const PAD_Y = 10;
 
-// A small line chart of your past results for one check, over the band colours
 export function HistoryChart({ history, tiers, max }: { history: ResultEntry[]; tiers: TierDef[]; max: number }) {
   const { t, i18n } = useTranslation();
   if (history.length < 2) return <p className={styles.caption}>{t('result.firstResult')}</p>;
 
-  const points = [...history].reverse(); // oldest → newest, left → right
-  // Result number → x position
+  const points = [...history].reverse();
   const x = (i: number) => PAD_X + (i / (points.length - 1)) * (W - PAD_X * 2);
-  // Score → y position (0 at the bottom)
   const y = (v: number) => PAD_Y + (1 - Math.min(max, Math.max(0, v)) / max) * (H - PAD_Y * 2);
   const line = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${x(i)} ${y(p.total)}`).join(' ');
   const first = points[0];

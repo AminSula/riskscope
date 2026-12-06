@@ -9,29 +9,22 @@ import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 import org.springframework.stereotype.Component;
 
-/**
- * Guards against going live with the example JWT secret from application.properties.
- * On your own PC it only logs a warning. Started with the "prod" profile
- * (--spring.profiles.active=prod) the app refuses to start until JWT_SECRET is set.
- */
 @Component
 public class JwtSecretCheck {
 
     private static final Logger log = LoggerFactory.getLogger(JwtSecretCheck.class);
 
-    /** Every development secret starts like this (see application.properties). */
     static final String DEV_PREFIX = "dev-only-";
 
     private final String secret;
     private final Environment environment;
 
-    // Spring passes in the secret in use and the active profiles
     public JwtSecretCheck(@Value("${riskscope.jwt.secret}") String secret, Environment environment) {
         this.secret = secret;
         this.environment = environment;
     }
 
-    // Runs once the app has started
+    // Refuses to start in prod with the dev secret
     @EventListener(ApplicationReadyEvent.class)
     public void check() {
         if (!secret.startsWith(DEV_PREFIX)) return;

@@ -13,7 +13,6 @@ public interface AssessmentAnswersRepository extends JpaRepository<AssessmentAns
     // The saved answers of one check
     Optional<AssessmentAnswers> findByUserIdAndAssessmentKey(Long userId, String assessmentKey);
 
-    // Deletes every saved answer of a user
     @Transactional
     long deleteByUserId(Long userId);
 }

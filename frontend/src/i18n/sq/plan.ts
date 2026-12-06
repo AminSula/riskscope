@@ -1,4 +1,3 @@
-// Albanian texts for the exercise and diet page
 import type { plan as En } from '../en/plan';
 
 export const plan: typeof En = {

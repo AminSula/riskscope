@@ -20,16 +20,13 @@ public class User {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
-    // Empty constructor that JPA needs
     protected User() {}
 
-    // A new user with an already hashed password
     public User(String username, String passwordHash) {
         this.username = username;
         this.passwordHash = passwordHash;
     }
 
-    // Getters
     public Long getId() { return id; }
     public String getUsername() { return username; }
     public String getPasswordHash() { return passwordHash; }

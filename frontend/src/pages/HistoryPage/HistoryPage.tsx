@@ -22,9 +22,7 @@ import styles from './HistoryPage.module.scss';
 type Pending = { kind: 'one'; entry: HistoryEntry } | { kind: 'check'; key: string } | null;
 type Range = '3m' | '1y' | 'all';
 
-// How far back each range reaches, in days
 const RANGE_DAYS: Record<Range, number> = { '3m': 92, '1y': 366, all: Infinity };
-// Icon next to each trend
 const TREND_ICON: Record<Trend, string> = {
   better: 'trend-down',
   worse: 'trend-up',
@@ -32,12 +30,10 @@ const TREND_ICON: Record<Trend, string> = {
   single: 'info',
 };
 
-// How each check has moved over time: a chart per check, better or worse, and every result with delete
 export function HistoryPage() {
   const { t, i18n } = useTranslation();
   const [entries, setEntries] = useState<HistoryEntry[] | null>(null);
   const [error, setError] = useState('');
-  // Each check's chart has its own time range; a check not in here shows all time
   const [ranges, setRanges] = useState<Record<string, Range>>({});
   const [pending, setPending] = useState<Pending>(null);
   const [busy, setBusy] = useState(false);
@@ -46,7 +42,6 @@ export function HistoryPage() {
   const { reload } = useResultsLog();
   const { update } = useAssessmentAnswers();
 
-  // Loads the full history once
   useEffect(() => {
     let cancelled = false;
     apiFetch<HistoryEntry[]>('/results/history')
@@ -57,9 +52,7 @@ export function HistoryPage() {
     };
   }, []);
 
-  // Cards start closed; the check you came from (?check=) starts open
   const [open, setOpen] = useState<Set<string>>(() => new Set(focus ? [focus] : []));
-  // Opens or closes one card
   const toggle = (key: string) =>
     setOpen((prev) => {
       const next = new Set(prev);
@@ -68,12 +61,10 @@ export function HistoryPage() {
       return next;
     });
 
-  // Coming from a result page (?check=diabetes): scroll to that check's card
   useEffect(() => {
     if (entries && focus) document.getElementById(`check-${focus}`)?.scrollIntoView({ block: 'start' });
   }, [entries, focus]);
 
-  // Every check with results: the trend over all its results, and the results inside its chart's range (oldest first)
   const checks = ASSESSMENTS.map((config) => {
     const all = (entries ?? []).filter((e) => e.key === config.key);
     const oldestFirst = [...all].sort((a, b) => a.at.localeCompare(b.at));
@@ -91,10 +82,8 @@ export function HistoryPage() {
     };
   }).filter((c) => c.all.length > 0);
 
-  // How many checks went each way
   const count = (trend: Trend) => checks.filter((c) => c.trend === trend).length;
 
-  // Deletes what the dialog asked about, then refreshes the results everywhere
   const confirmDelete = async () => {
     if (!pending || !entries) return;
     setBusy(true);
@@ -104,7 +93,6 @@ export function HistoryPage() {
       if (pending.kind === 'one') await apiFetch(`/results/${pending.entry.id}`, { method: 'DELETE' });
       else await apiFetch(`/results/by-key/${key}`, { method: 'DELETE' });
 
-      // Was this entry just deleted?
       const removed = (e: HistoryEntry) => (pending.kind === 'one' ? e.id === pending.entry.id : e.key === key);
       const left = entries.filter((e) => !removed(e));
       setEntries(left);
@@ -120,7 +108,6 @@ export function HistoryPage() {
     setPending(null);
   };
 
-  // A result's band name in the current language
   const tierName = (e: HistoryEntry) => t(`assess.${e.key}.tiers.${e.tierKey}`, { defaultValue: e.tierLabel });
   const pendingName = pending ? t(`assess.${pending.kind === 'one' ? pending.entry.key : pending.key}.name`) : '';
 
@@ -154,9 +141,7 @@ export function HistoryPage() {
 
       {entries && entries.length > 0 && (
         <>
-          {/* How many checks got better, worse or stayed the same */}
           <div className={styles.summary}>
-            {/* Only the trends at least one check has */}
             {(['better', 'worse', 'same'] as const)
               .filter((trend) => count(trend) > 0)
               .map((trend) => (
@@ -220,7 +205,6 @@ export function HistoryPage() {
                         max={config.maxScore}
                       />
                     )}
-                    {/* On a phone this pill drops below the name (see .trend in the styles) */}
                     <span className={`${styles.trend} ${styles[trend]}`}>
                       <Icon name={TREND_ICON[trend]} size={16} />
                       {t(`trend.${trend}`, { count: Math.abs(change) })}
@@ -233,7 +217,6 @@ export function HistoryPage() {
                     </span>
                   </button>
 
-                  {/* The body slides open and closed; it stays mounted so the animation is smooth both ways */}
                   <Collapse open={isOpen} id={bodyId} className={styles.collapseInner}>
                     {all.length > 1 && (
                       <div className={`segmented ${styles.range}`} role="group" aria-label={t('history.range')}>
@@ -281,7 +264,6 @@ export function HistoryPage() {
                       <summary>{t('history.allResults', { count: all.length })}</summary>
                       <ul className={styles.rows}>
                         {all.map((e) => {
-                          // The colour of the band saved with the result, like its label
                           const c = TIER_COLOR[savedResult(config, e)!.tier.gaugeTier];
                           return (
                             <li key={e.id} className={styles.row}>

@@ -6,7 +6,6 @@ import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/** The size check for answers and profile snapshots. */
 class SmallJsonTest {
 
     // Normal answers and a profile with its facts pass

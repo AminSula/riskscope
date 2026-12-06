@@ -10,7 +10,6 @@ import styles from './LoginPage.module.scss';
 
 type Mode = 'signin' | 'create';
 
-// Sign in or create an account
 export function LoginPage() {
   const { t } = useTranslation();
   const { user, signIn, createAccount } = useAuth();
@@ -23,10 +22,9 @@ export function LoginPage() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // Signed in: back to the page the user wanted
   if (user) return <Navigate to={from} replace />;
 
-  // Sends the form; `busy` stops a double click from sending twice
+  // `busy` stops a double click from sending twice
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
@@ -35,13 +33,11 @@ export function LoginPage() {
     setBusy(false);
   };
 
-  // Switches between "Sign in" and "Create account"
   const switchMode = (next: Mode) => {
     setMode(next);
     setError('');
   };
 
-  // Arrow keys switch between the two tabs, like other tab lists
   const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const next: Mode = mode === 'signin' ? 'create' : 'signin';

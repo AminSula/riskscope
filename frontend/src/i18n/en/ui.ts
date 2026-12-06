@@ -1,4 +1,3 @@
-// English texts for everything except the checks themselves (those are in their own files).
 // Keys ending in _one / _other are picked by i18next from the `count` value.
 export const ui = {
   common: {

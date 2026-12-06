@@ -14,10 +14,8 @@ type ColdForm = {
 
 const defaultForm: ColdForm = { duration: '', nasal: '', cough: '', fatigue: '', fever: '' };
 
-// Texts live in i18n/<lang>/cold.ts
 const QUESTIONS: QuestionDef[] = [
-  // On purpose not rising step by step: a cold peaks around days 3 to 7 (most points), eases in week two
-  // (fewer points), and symptoms lasting over two weeks are worth a closer look (more points again).
+  // Not rising step by step: a cold peaks on days 3-7, eases in week two, and over two weeks needs a closer look
   { field: 'duration', icon: 'clock', options: opts({ under2: 0, '3-7': 3, '8-14': 1, over14: 3 }) },
   { field: 'nasal', icon: 'nose', options: opts({ mild: 0, moderate: 2, severe: 4 }) },
   { field: 'cough', icon: 'lungs', options: opts({ mild: 0, moderate: 2, severe: 5 }) },
@@ -25,7 +23,6 @@ const QUESTIONS: QuestionDef[] = [
   { field: 'fever', icon: 'thermometer', options: opts({ none: 0, low: 3, high: 5 }) },
 ];
 
-// Advice for the band, plus a note when symptoms last over two weeks
 function ColdAdvice({ tierKey, form, details, callout }: AdviceProps<ColdForm>) {
   const { t } = useTranslation();
   return (
@@ -54,8 +51,7 @@ export const cold = defineAssessment<ColdForm>({
   defaultForm,
   questions: QUESTIONS,
   profileFields: [],
-  maxScore: 23, // 3 + 4 + 5 + 6 + 5
-  // Adds up the answers
+  maxScore: 23,
   computeTotal: (f) => sumTilePoints(QUESTIONS, f),
   tiers: [
     { key: 'mild', max: 5, gaugeTier: 'low' },
@@ -63,7 +59,6 @@ export const cold = defineAssessment<ColdForm>({
     { key: 'severe', max: Infinity, gaugeTier: 'high' },
   ],
   Advice: ColdAdvice,
-  // Picks tips that match the answers
   tips: (f) => [
     ...(f.fever === 'low' || f.fever === 'high' ? ['fluids'] : []),
     ...(f.fatigue === 'moderate' || f.fatigue === 'severe' ? ['rest'] : []),

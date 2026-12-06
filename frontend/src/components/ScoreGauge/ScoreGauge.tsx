@@ -8,28 +8,24 @@ interface ScoreGaugeProps {
   value: number;
   max: number;
   tiers: TierDef[];
-  /** The tier `value` falls in. */
   tier: TierDef;
   tierLabel: string;
 }
 
-// Gauge geometry (fixed, so worked out once)
 const CX = 120;
 const CY = 118;
-const R = 84; // main track
-const ZONE_R = R + 17; // thin outer ring showing the tier zones
+const R = 84;
+const ZONE_R = R + 17;
 const START = -120;
 const END = 120;
 const STROKE = 16;
 const DURATION_MS = 900;
 
-// A point on a circle around the gauge centre
 function point(angleDeg: number, radius: number) {
   const rad = ((angleDeg - 90) * Math.PI) / 180;
   return { x: CX + radius * Math.cos(rad), y: CY + radius * Math.sin(rad) };
 }
 
-// An SVG arc path between two angles
 function arc(from: number, to: number, radius = R) {
   const a = point(from, radius);
   const b = point(to, radius);
@@ -39,7 +35,6 @@ function arc(from: number, to: number, radius = R) {
 const TRACK = arc(START, END);
 const TRACK_LENGTH = R * (((END - START) * Math.PI) / 180);
 
-// Arc gauge with the bands drawn around it; the fill glides to the new score
 export function ScoreGauge({ value, max, tiers, tier, tierLabel }: ScoreGaugeProps) {
   const { t } = useTranslation();
   const [display, setDisplay] = useState(0);
@@ -57,7 +52,6 @@ export function ScoreGauge({ value, max, tiers, tier, tierLabel }: ScoreGaugePro
     // Start from what's on screen now, so a change mid-animation continues smoothly.
     const from = displayRef.current;
     const start = performance.now();
-    // One animation frame: eases the shown score towards the real one
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / DURATION_MS);
       const eased = 1 - Math.pow(1 - t, 3);
@@ -72,7 +66,6 @@ export function ScoreGauge({ value, max, tiers, tier, tierLabel }: ScoreGaugePro
     };
   }, [value]);
 
-  // Score → angle on the arc
   const angleFor = (v: number) => START + (Math.max(0, Math.min(max, v)) / max) * (END - START);
   const fraction = max > 0 ? Math.max(0, Math.min(1, display / max)) : 0;
   const knob = point(angleFor(display), R);
@@ -87,7 +80,6 @@ export function ScoreGauge({ value, max, tiers, tier, tierLabel }: ScoreGaugePro
         role="img"
         aria-label={t('result.gaugeLabel', { value, max, tier: tierLabel })}
       >
-        {/* tier zones: a thin outer ring, so the whole scale stays visible under the fill */}
         {ranges.map(({ tier: zone, from, to }) => (
           <path
             key={zone.key}
@@ -97,13 +89,11 @@ export function ScoreGauge({ value, max, tiers, tier, tierLabel }: ScoreGaugePro
           />
         ))}
         <path d={TRACK} className={styles.track} />
-        {/* the fill */}
         <path
           d={TRACK}
           className={styles.fill}
           style={{ stroke: color, strokeDasharray: TRACK_LENGTH, strokeDashoffset: TRACK_LENGTH * (1 - fraction) }}
         />
-        {/* where each tier starts, labelled with its first score */}
         {ranges.slice(1).map(({ tier: zone, from }) => {
           const label = point(angleFor(from) + 0.6, ZONE_R + 12);
           return (

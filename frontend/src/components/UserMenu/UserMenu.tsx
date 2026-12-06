@@ -6,24 +6,19 @@ import { Icon } from '../Icon';
 import { usePresence } from '../../hooks/usePresence';
 import styles from './UserMenu.module.scss';
 
-// The user row at the bottom of the sidebar. It opens a small menu with settings and log out.
 export function UserMenu() {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
-  // Stays on screen while it fades out after closing
   const menu = usePresence(open);
 
-  // Clicking outside or pressing Escape closes the menu
   useEffect(() => {
     if (!open) return;
-    // Closes when the click lands outside the menu
     const onDown = (e: PointerEvent) => {
       if (!boxRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    // Closes on Escape
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     document.addEventListener('pointerdown', onDown);
     window.addEventListener('keydown', onKey);

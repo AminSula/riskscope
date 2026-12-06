@@ -13,17 +13,13 @@ import styles from './Wizard.module.scss';
 
 type Phase = 'intro' | 'questions' | 'review';
 
-// A check in three calm parts: a short intro, one question per page (you move on yourself), then a review
 export function Wizard({ engine }: { engine: AssessmentEngine }) {
   const { t } = useTranslation();
   const { units } = usePreferences();
   const { config, form, profile } = engine;
-  // A saved result exists, so this is "take again": the last answers are filled in and the review comes first
   const retaking = engine.latest !== null;
-  // The answers the check opened with, to mark what changed since
   const [opened] = useState(() => ({ form, profile }));
 
-  // What was already known when the check opened. Kept fixed, so nothing vanishes mid-way.
   const [profileFields] = useState(() => unansweredProfileFields(profile, config.profileFields));
   const [knownFields] = useState(() => new Set(knownFacts(config, profile).map((q) => q.field)));
   const [askAgain, setAskAgain] = useState(false);
@@ -36,7 +32,6 @@ export function Wizard({ engine }: { engine: AssessmentEngine }) {
 
   const [phase, setPhase] = useState<Phase>(retaking ? 'review' : 'intro');
   const [rawIndex, setIndex] = useState(0);
-  // +1 when moving forward, -1 back: picks the direction the next question slides in from
   const [direction, setDirection] = useState<1 | -1>(1);
 
   const index = Math.min(rawIndex, numbered.length - 1);
@@ -45,28 +40,24 @@ export function Wizard({ engine }: { engine: AssessmentEngine }) {
   const currentAnswered = current ? answered[index] : false;
   const isLastStep = index === numbered.length - 1;
 
-  // Moves to a question, kept inside the list
   const goTo = (i: number) => {
     setDirection(i < index ? -1 : 1);
     setIndex(Math.max(0, Math.min(i, numbered.length - 1)));
   };
 
-  // Next: the following question, or the review after the last one
   const next = () => {
     if (!currentAnswered) return;
     if (isLastStep) setPhase('review');
     else goTo(index + 1);
   };
 
-  // Back: the previous question, or the intro (the review when retaking) from the first one
   const back = () => (index === 0 ? setPhase(retaking ? 'review' : 'intro') : goTo(index - 1));
 
-  // Keyboard on the question pages: 1-9 picks an answer, Enter goes on, ← goes back
+  // Keyboard: 1-9 picks an answer, Enter goes on, ← goes back
   const keys = useRef({ next, back });
   keys.current = { next, back };
   useEffect(() => {
     if (phase !== 'questions') return;
-    // Number boxes keep their own typing (Enter still works there)
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement;
@@ -86,7 +77,6 @@ export function Wizard({ engine }: { engine: AssessmentEngine }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [phase]);
 
-  // Every question answered already (e.g. all known): skip straight to the review
   const start = () => {
     const firstOpen = answered.indexOf(false);
     if (firstOpen === -1 && numbered.length > 0 && answered.some(Boolean)) {
@@ -113,9 +103,7 @@ export function Wizard({ engine }: { engine: AssessmentEngine }) {
   }
 
   if (phase === 'review' || !current) {
-    // Retaking lists every answer, the shared profile ones too; otherwise just the questions asked here
     const reviewSteps = retaking ? buildSteps(config, config.profileFields, form, profile) : numbered;
-    // An answer counts as changed when its text differs from the one the check opened with
     const changed = new Set(
       reviewSteps
         .filter(
@@ -166,7 +154,6 @@ export function Wizard({ engine }: { engine: AssessmentEngine }) {
         </div>
       </div>
 
-      {/* A new key per question remounts it, so its entrance animation plays again */}
       <WizardStep key={current.id} step={current} engine={engine} direction={direction} />
 
       <div className={styles.nav}>

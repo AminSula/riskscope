@@ -1,14 +1,11 @@
 import { useTranslation } from 'react-i18next';
 
 interface LinesProps {
-  /** Translation key of a list of lines (or a single line). */
   k: string;
   ordered?: boolean;
-  /** Extra lines added at the end. */
   extra?: string[];
 }
 
-// Shows a translated list as bullet points (or numbered), or a single paragraph
 export function Lines({ k, ordered = false, extra = [] }: LinesProps) {
   const { t } = useTranslation();
   const value = t(k, { returnObjects: true }) as string | string[];

@@ -8,7 +8,6 @@ import { profileValue } from '../../i18n/texts';
 import { Mascot } from '../../components/Mascot';
 import styles from './HomePage.module.scss';
 
-// The profile at a glance (shared by every check), with a link to edit it
 export function ProfileCard() {
   const { t } = useTranslation();
   const { profile, bmi } = useUserProfile();

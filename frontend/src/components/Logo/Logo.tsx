@@ -1,6 +1,5 @@
 import styles from './Logo.module.scss';
 
-// The RiskScope wordmark: a heartbeat line in a rounded square, next to the name
 export function Logo({ size = 26 }: { size?: number }) {
   return (
     <span className={styles.logo} style={{ fontSize: size * 0.72 }}>

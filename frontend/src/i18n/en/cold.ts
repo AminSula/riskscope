@@ -1,4 +1,3 @@
-// English texts for the cold severity check.
 export const cold = {
   name: 'Cold severity',
   description: 'How bad your cold is and what to expect.',

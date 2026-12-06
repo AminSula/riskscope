@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-/** Plain unit test: no Spring, no database. */
 class JwtServiceTest {
 
     private static final String SECRET = "a-test-secret-that-is-at-least-32-bytes-long";

@@ -6,7 +6,6 @@ import { PageHeader } from '../../components/PageHeader';
 import { CheckList, CheckRow } from '../../components/CheckRow';
 import styles from './ChecksPage.module.scss';
 
-// Every check in one place, in two groups: long-term risks and everyday health
 export function ChecksPage() {
   const { t } = useTranslation();
   const results = useSavedResults();

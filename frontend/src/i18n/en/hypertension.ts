@@ -1,4 +1,3 @@
-// English texts for the hypertension risk check.
 export const hypertension = {
   name: 'Hypertension risk',
   description: 'Your risk of high blood pressure.',

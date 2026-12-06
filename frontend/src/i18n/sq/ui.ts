@@ -1,4 +1,3 @@
-// Albanian texts for everything except the checks themselves (same keys as en/ui.ts).
 import type { ui as En } from '../en/ui';
 
 export const ui: typeof En = {

@@ -5,7 +5,6 @@ import { buildSteps } from '../../utils/assessment';
 import { stepAnswer, stepPrompt } from '../../i18n/texts';
 import styles from './ScrollView.module.scss';
 
-// Next to a saved result: every answer it was based on, read-only (to change one, take the check again)
 export function ScrollView({ engine }: { engine: AssessmentEngine }) {
   const { t } = useTranslation();
   const { units } = usePreferences();

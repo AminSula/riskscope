@@ -8,10 +8,8 @@ import { RiskRing } from '../../components/RiskRing';
 import { Icon } from '../../components/Icon';
 import styles from './HomePage.module.scss';
 
-/** The arrow for each direction: down is better (a lower score is a lower risk). */
 const ARROW = { better: 'trend-down', worse: 'trend-up', same: 'trend-flat' } as const;
 
-// Every check as a round meter, with an arrow showing how it moved since the result before
 export function RiskOverview() {
   const { t } = useTranslation();
   const results = useSavedResults();

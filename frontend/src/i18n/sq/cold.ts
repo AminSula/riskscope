@@ -1,4 +1,3 @@
-// Albanian texts for the cold severity check.
 import type { cold as En } from '../en/cold';
 
 export const cold: typeof En = {

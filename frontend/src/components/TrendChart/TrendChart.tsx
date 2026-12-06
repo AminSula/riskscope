@@ -9,36 +9,32 @@ import styles from './TrendChart.module.scss';
 export interface TrendPoint {
   at: string;
   total: number;
-  label: string; // the band's name, e.g. "High risk"
+  label: string;
 }
 
 interface TrendChartProps {
-  /** Oldest first. */
   points: TrendPoint[];
   tiers: TierDef[];
   max: number;
   check: string;
 }
 
-// Chart height and the space around the plot, in pixels. The width follows the card.
 const H = 200;
 const LEFT = 34;
 const RIGHT = 14;
 const TOP = 12;
 const BOTTOM = 26;
 
-// Score over time for one check, over the coloured result bands. Points are spaced by their real dates.
 export function TrendChart({ points, tiers, max, check }: TrendChartProps) {
   const { t, i18n } = useTranslation();
   const gradient = useId();
   const [hover, setHover] = useState<number | null>(null);
-  // The chart is drawn at its real width, so its labels keep their size on a phone
+  // Drawn at its real width, so labels keep their size on a phone
   const box = useRef<HTMLElement>(null);
   const [W, setW] = useState(640);
   useEffect(() => {
     const el = box.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
-    // Redraws when the card gets wider or narrower
     const observer = new ResizeObserver(([entry]) => setW(Math.max(260, Math.round(entry.contentRect.width))));
     observer.observe(el);
     return () => observer.disconnect();
@@ -48,16 +44,13 @@ export function TrendChart({ points, tiers, max, check }: TrendChartProps) {
   const first = Math.min(...times);
   const last = Math.max(...times);
   const span = last - first || 1;
-  // Date → x (a single point sits in the middle)
   const x = (i: number) =>
     points.length === 1 ? (LEFT + W - RIGHT) / 2 : LEFT + ((times[i] - first) / span) * (W - LEFT - RIGHT);
-  // Score → y (0 at the bottom)
   const y = (v: number) => TOP + (1 - Math.min(max, Math.max(0, v)) / max) * (H - TOP - BOTTOM);
 
   const line = points.map((p, i) => `${i ? 'L' : 'M'} ${x(i).toFixed(1)} ${y(p.total).toFixed(1)}`).join(' ');
   const area = `${line} L ${x(points.length - 1).toFixed(1)} ${H - BOTTOM} L ${x(0).toFixed(1)} ${H - BOTTOM} Z`;
   const bands = tierRanges(tiers, max);
-  // Date labels: first and last, plus the middle one when there's room (not on a narrow phone)
   const dateTicks =
     points.length > 2 && W >= 420
       ? [0, Math.floor((points.length - 1) / 2), points.length - 1]
@@ -89,7 +82,6 @@ export function TrendChart({ points, tiers, max, check }: TrendChartProps) {
           </linearGradient>
         </defs>
 
-        {/* The result bands, faint, with their top score on the left */}
         {bands.map(({ tier, from, to }) => (
           <g key={tier.key}>
             <rect
@@ -129,7 +121,6 @@ export function TrendChart({ points, tiers, max, check }: TrendChartProps) {
           />
         ))}
 
-        {/* Wide invisible strips, so hovering (or tapping) anywhere near a point picks it */}
         {points.map((p, i) => {
           const left = i === 0 ? LEFT : (x(i - 1) + x(i)) / 2;
           const right = i === points.length - 1 ? W - RIGHT : (x(i) + x(i + 1)) / 2;

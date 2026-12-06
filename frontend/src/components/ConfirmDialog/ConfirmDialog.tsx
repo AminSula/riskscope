@@ -8,24 +8,20 @@ interface ConfirmDialogProps {
   title: string;
   children?: ReactNode;
   confirmLabel: string;
-  /** Red confirm button, for things that can't be undone. */
   danger?: boolean;
   busy?: boolean;
-  /** Disables the confirm button (e.g. until a password is typed). */
   canConfirm?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
-// A modal "Are you sure?" box, built on the browser's <dialog>
 export function ConfirmDialog(props: ConfirmDialogProps) {
   const { open, title, children, confirmLabel, danger, busy, canConfirm = true, onConfirm, onCancel } = props;
   const { t } = useTranslation();
   const ref = useRef<HTMLDialogElement>(null);
-  // Each dialog gets its own title id, so two dialogs on one page don't clash
   const titleId = useId();
 
-  // Opens and closes the native dialog with the `open` prop; closing first plays a short fade-out
+  // Opens and closes the native dialog; closing plays a short fade-out first
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -36,12 +32,10 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
       return;
     }
     dialog.setAttribute('data-closing', '');
-    // Really closes once the fade-out is done
     const id = window.setTimeout(() => {
       dialog.removeAttribute('data-closing');
       dialog.close();
     }, MOTION_MS);
-    // Opened again mid-way (or the page left): stop the close
     return () => {
       window.clearTimeout(id);
       dialog.removeAttribute('data-closing');
@@ -54,7 +48,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
       className={styles.dialog}
       aria-labelledby={titleId}
       onCancel={(e) => {
-        e.preventDefault(); // Escape: let the parent decide
+        e.preventDefault();
         onCancel();
       }}
     >

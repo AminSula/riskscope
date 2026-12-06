@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '../Icon';
 import styles from './Loading.module.scss';
 
-// Shimmering placeholders while data loads, or the error with a retry button
 export function Loading({ error }: { error?: string }) {
   const { t } = useTranslation();
   if (error) {
@@ -31,7 +30,6 @@ export function Loading({ error }: { error?: string }) {
   );
 }
 
-/** A single shimmering bar, for smaller loading spots (the history page list). */
 export function Skeleton({ height = 56 }: { height?: number }) {
   return <div className={styles.block} style={{ height }} aria-hidden="true" />;
 }

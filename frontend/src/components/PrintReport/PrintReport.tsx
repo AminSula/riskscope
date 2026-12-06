@@ -12,7 +12,6 @@ import { Logo } from '../Logo';
 import { AdviceView, Disclaimer, TipList } from '../ResultPanel/ResultPanel';
 import styles from './PrintReport.module.scss';
 
-// A one-page report of a check, only visible when printing (or saving as PDF)
 export function PrintReport({ engine }: { engine: AssessmentEngine }) {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
@@ -21,7 +20,6 @@ export function PrintReport({ engine }: { engine: AssessmentEngine }) {
   const bmi = bmiOf(profile);
   const bmiCat = bmiCategory(bmi);
 
-  // Every answer as [question, answer] rows: profile first, then the check's own questions
   const rows: [string, string][] = [
     ...config.profileFields.map((f): [string, string] => [
       t(`profile.fields.${f}.prompt`),

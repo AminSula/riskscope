@@ -15,7 +15,6 @@ import { NumberInput } from '../NumberInput';
 import { ProfileFieldInput } from '../ProfileFieldInput';
 import styles from './Wizard.module.scss';
 
-/** The profile values each shared question changes. */
 const PROFILE_KEYS: Record<ProfileFieldKey, (keyof UserProfile)[]> = {
   age: ['age'],
   gender: ['gender'],
@@ -27,27 +26,23 @@ interface ReviewItemProps {
   step: WizardStep;
   engine: AssessmentEngine;
   answered: boolean;
-  /** Different from the answer the check started with. */
   changed: boolean;
   open: boolean;
   onOpen: () => void;
   onClose: () => void;
 }
 
-// One answer on the review: tap it and it opens right there to be changed, then Save or Cancel
 export function ReviewItem({ step, engine, answered, changed, open, onOpen, onClose }: ReviewItemProps) {
   const { t } = useTranslation();
   const { units } = usePreferences();
   const { profile, update } = useUserProfile();
   const { config, form } = engine;
-  // The answer being edited; nothing is saved until Save
   const [draft, setDraft] = useState(form[step.id]);
   const [draftProfile, setDraftProfile] = useState(profile);
   const bodyId = `edit-${step.id}`;
   const points = stepPoints(step, form);
   const answer = stepAnswer(t, step, config, form, profile, units);
 
-  // The draft is complete and differs from what is saved, so Save can be pressed
   const valid =
     step.kind === 'profile'
       ? isProfileFieldAnswered(draftProfile, step.profileField)
@@ -57,7 +52,6 @@ export function ReviewItem({ step, engine, answered, changed, open, onOpen, onCl
       ? PROFILE_KEYS[step.profileField].some((k) => draftProfile[k] !== profile[k])
       : draft !== form[step.id];
 
-  // Opens the editor with a fresh copy of the saved answer, and puts focus on its first input
   const startEdit = () => {
     setDraft(form[step.id]);
     setDraftProfile(profile);
@@ -67,7 +61,6 @@ export function ReviewItem({ step, engine, answered, changed, open, onOpen, onCl
     );
   };
 
-  // Keeps the draft: copies it to the answers (or the profile) and closes the editor
   const save = () => {
     if (!valid || !dirty) return;
     if (step.kind === 'profile') for (const k of PROFILE_KEYS[step.profileField]) update(k, draftProfile[k] as never);
@@ -75,7 +68,6 @@ export function ReviewItem({ step, engine, answered, changed, open, onOpen, onCl
     onClose();
   };
 
-  // Enter saves, Escape cancels, while the editor is open
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Escape') onClose();
     else if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') {
@@ -108,7 +100,6 @@ export function ReviewItem({ step, engine, answered, changed, open, onOpen, onCl
         </span>
       </button>
 
-      {/* The same inputs as the question page, sliding open under the answer */}
       <Collapse open={open} id={bodyId} className={styles.editor}>
         <div onKeyDown={onKey}>
           <div className={styles.editorInputs}>

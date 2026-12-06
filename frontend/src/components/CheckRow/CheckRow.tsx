@@ -13,13 +13,10 @@ import styles from './CheckRow.module.scss';
 
 interface CheckRowProps {
   config: AssessmentConfig<AssessmentForm>;
-  /** Shows the bell line "Due for a re-check". */
   due?: boolean;
-  /** On wide screens, show it as a card in a grid instead of a wide row. */
   tile?: boolean;
 }
 
-// One check as a row: what it is, when you last took it, which way it is moving and the result ring
 export function CheckRow({ config: a, due = false, tile = false }: CheckRowProps) {
   const { t } = useTranslation();
   const { result, latest } = useSavedResults()[a.key] ?? {};
@@ -80,7 +77,6 @@ export function CheckRow({ config: a, due = false, tile = false }: CheckRowProps
   );
 }
 
-// A plain list of check rows; with columns, a grid of cards on wide screens
 export function CheckList({ label, columns, children }: { label?: string; columns?: 2 | 3; children: ReactNode }) {
   const grid = columns === 3 ? styles.cols3 : columns === 2 ? styles.cols2 : '';
   return (

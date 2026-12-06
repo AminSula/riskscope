@@ -1,4 +1,4 @@
-// Global styles load first so each component's own *.module.scss can override them
+// Global styles first, so component styles can override them
 import '@fontsource-variable/inter';
 import './styles/index.scss';
 import './i18n';
@@ -17,5 +17,4 @@ createRoot(document.getElementById('root')!).render(
 
 registerServiceWorker();
 
-// Every <details> fold in the app slides open and closed instead of jumping
 enableSmoothDetails();

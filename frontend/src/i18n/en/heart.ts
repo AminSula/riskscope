@@ -1,4 +1,3 @@
-// English texts for the heart attack risk check.
 export const heart = {
   name: 'Heart attack risk',
   description: 'A quick look at common heart risk factors.',

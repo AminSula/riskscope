@@ -7,14 +7,12 @@ import { ResultPanel } from '../../components/ResultPanel';
 import { PrintReport } from '../../components/PrintReport';
 import { PageHeader } from '../../components/PageHeader';
 
-// One page for every check: the questions first (intro, questions, review), then the saved result
 export function AssessmentPage({ config }: { config: AssessmentConfig<AssessmentForm> }) {
   const { t } = useTranslation();
   const engine = useAssessment(config);
   const topRef = useRef<HTMLDivElement>(null);
 
-  // When the result appears (or Take again starts over), jump to the top so the score is the first thing you see.
-  // The main area is what scrolls; the window is reset too, in case a browser scrolls it anyway.
+  // Jump to the top when the result appears; the main area and the window are both reset
   useEffect(() => {
     topRef.current?.closest('main')?.scrollTo?.({ top: 0 });
     window.scrollTo?.({ top: 0 });

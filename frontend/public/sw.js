@@ -9,7 +9,6 @@ const APP_CACHE = `riskscope-app-${VERSION}`;
 const API_CACHE = `riskscope-api-${VERSION}`;
 const SHELL = ['/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png'];
 
-// Caches the app shell and every built file when installed
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(APP_CACHE).then(async (cache) => {
@@ -24,7 +23,6 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Removes caches from older versions
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
@@ -53,7 +51,6 @@ async function networkFirst(request, cacheName, fallbackUrl) {
   }
 }
 
-// Uses the cached copy, or fetches and caches it (for files whose names change on every build)
 async function cacheFirst(request) {
   const cache = await caches.open(APP_CACHE);
   // ignoreVary: the server may answer "Vary: Origin", and a module script asks with an Origin header
@@ -65,7 +62,6 @@ async function cacheFirst(request) {
   return response;
 }
 
-// Picks a strategy for each request
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);

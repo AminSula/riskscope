@@ -1,4 +1,3 @@
-// Albanian texts for the migraine check.
 import type { migraine as En } from '../en/migraine';
 
 export const migraine: typeof En = {

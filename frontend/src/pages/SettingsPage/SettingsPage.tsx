@@ -11,7 +11,6 @@ import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Icon } from '../../components/Icon';
 import styles from './SettingsPage.module.scss';
 
-// A row of choices where one is picked
 function Segmented<T extends string>(props: {
   label: string;
   value: T;
@@ -34,7 +33,6 @@ function Segmented<T extends string>(props: {
   );
 }
 
-// One labelled setting: text on the left, control on the right
 function Row({ title, text, children }: { title: string; text?: string; children: ReactNode }) {
   return (
     <div className={styles.row}>
@@ -47,7 +45,6 @@ function Row({ title, text, children }: { title: string; text?: string; children
   );
 }
 
-// Device settings (look, language, units, reminders) and account data (export, delete)
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
   const { logout } = useAuth();
@@ -57,7 +54,6 @@ export function SettingsPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
 
-  // Runs an account action and shows its outcome
   const run = async (action: () => Promise<void>) => {
     setBusy(true);
     setMessage(null);
@@ -69,7 +65,6 @@ export function SettingsPage() {
     setBusy(false);
   };
 
-  // Builds the PDF from everything the server keeps, and saves it
   const exportData = () =>
     run(async () => {
       const data = await apiFetch<AccountExport>('/account/export');
@@ -77,14 +72,12 @@ export function SettingsPage() {
       setMessage({ tone: 'ok', text: t('settings.exported') });
     });
 
-  // Deletes answers, results and profile, then reloads so every page starts empty
   const deleteData = () =>
     run(async () => {
       await apiFetch('/account/data', { method: 'DELETE' });
       window.location.assign('/');
     });
 
-  // Deletes the account (password needed) and signs out
   const deleteAccount = () =>
     run(async () => {
       await apiFetch('/account/delete', { method: 'POST', body: { password } });
@@ -92,7 +85,6 @@ export function SettingsPage() {
       logout();
     });
 
-  // Closes the dialog and forgets the typed password
   const closeDialog = () => {
     setDialog(null);
     setPassword('');

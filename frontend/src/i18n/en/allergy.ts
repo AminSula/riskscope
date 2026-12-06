@@ -1,4 +1,3 @@
-// English texts for the seasonal allergy (hay fever) check.
 export const allergy = {
   name: 'Seasonal allergies',
   description: 'How much hay fever affects you.',

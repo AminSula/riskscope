@@ -1,4 +1,3 @@
-// Albanian texts for the seasonal allergy (hay fever) check.
 import type { allergy as En } from '../en/allergy';
 
 export const allergy: typeof En = {

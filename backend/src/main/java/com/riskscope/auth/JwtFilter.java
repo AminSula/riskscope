@@ -11,24 +11,16 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/**
- * Runs before every request. If the request has "Authorization: Bearer <token>" and the token is
- * valid, it tells Spring Security who the user is. The *principal* is just the user id (a Long),
- * so a controller can ask for it with {@code @AuthenticationPrincipal Long userId}.
- *
- * If there's no valid token we do nothing here; SecurityConfig then answers 401 for protected URLs.
- */
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
 
-    // Spring passes in the token service
     public JwtFilter(JwtService jwtService) {
         this.jwtService = jwtService;
     }
 
-    // Runs once per request: a valid token marks the request as coming from that user
+    // Sets the signed-in user from a valid Bearer token
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {

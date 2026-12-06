@@ -11,7 +11,6 @@ const STEPS = [
   { key: 'plan', icon: 'salad' },
 ];
 
-// What a new user sees before the first check: how it works, and a button to start
 export function WelcomeCard({ first }: { first: AssessmentConfig<AssessmentForm> }) {
   const { t } = useTranslation();
   return (
@@ -23,7 +22,6 @@ export function WelcomeCard({ first }: { first: AssessmentConfig<AssessmentForm>
           <p>{t('home.welcome.body')}</p>
         </div>
       </div>
-      {/* The button comes before the steps, so on a phone it is on the first screen */}
       <Link to={`/assessments/${first.key}`} className="btn btn--primary">
         {t('home.welcome.start', { name: t(`assess.${first.key}.name`) })}
         <Icon name="arrow-right" size={18} />

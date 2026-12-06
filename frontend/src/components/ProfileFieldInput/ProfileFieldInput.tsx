@@ -9,11 +9,9 @@ import styles from './ProfileFieldInput.module.scss';
 
 interface ProfileFieldInputProps {
   field: ProfileFieldKey;
-  /** Inside a question page: number-key hints on the tiles and focus on the first box. */
   shortcuts?: boolean;
 }
 
-// The input(s) for one shared profile question, saved straight to the profile
 export function ProfileFieldInput({ field, shortcuts = false }: ProfileFieldInputProps) {
   const { t } = useTranslation();
   const { profile, bmi, update } = useUserProfile();

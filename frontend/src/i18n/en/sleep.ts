@@ -1,4 +1,3 @@
-// English texts for the sleep quality check.
 export const sleep = {
   name: 'Sleep quality',
   description: 'How well you sleep, and what helps.',

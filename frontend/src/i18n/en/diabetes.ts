@@ -1,4 +1,3 @@
-// English texts for the diabetes check (AUSDRISK).
 export const diabetes = {
   name: 'Diabetes',
   description: 'Your 5-year type 2 diabetes risk.',

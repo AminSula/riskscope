@@ -7,7 +7,6 @@ import { Icon } from '../../components/Icon';
 import { SmoothHeight } from '../../components/SmoothHeight';
 import styles from './HomePage.module.scss';
 
-// Today's tips from "My week": tick one off when you did it. With none picked yet, offers the top tips.
 export function TodayTips() {
   const { t } = useTranslation();
   const { tips } = usePlan();
@@ -15,7 +14,6 @@ export function TodayTips() {
   const today = weekdayIndex();
   const doneToday = week.chosen.filter((id) => week.done[id]?.includes(today)).length;
   const picking = week.chosen.length === 0;
-  // Nothing picked yet: the three most urgent tips, each with an "Add to my week" button
   const suggested = tips.slice(0, MAX_WEEK_TIPS);
 
   return (
@@ -34,7 +32,6 @@ export function TodayTips() {
         {tips.length > 0 && <Link to="/plan">{t('home.tips.openPlan')}</Link>}
       </div>
 
-      {/* Ticking, adding or finishing tips grows and shrinks the card smoothly */}
       {(tips.length > 0 || !picking) && (
         <SmoothHeight innerClassName={styles.tipsBody}>
           {!picking && (
@@ -77,7 +74,6 @@ export function TodayTips() {
                     <strong>{t(`plan.tips.${tip.id}.title`)}</strong>
                     <span>{t(`plan.areas.${tip.area}`)}</span>
                   </span>
-                  {/* A round + like on the Plan page, so the tip title keeps its room on a phone */}
                   <button
                     type="button"
                     className={styles.addTip}

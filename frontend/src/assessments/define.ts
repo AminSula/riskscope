@@ -2,10 +2,6 @@ import type { AssessmentConfig, AssessmentForm } from '../models/assessment';
 import type { QuestionDef } from '../models/question';
 import type { UserProfile } from '../models/user-profile';
 
-/**
- * Lets each assessment be written with its own precise form type (ColdForm, DiabetesForm, ...),
- * then stored in one list alongside the others.
- */
 export function defineAssessment<TForm extends AssessmentForm>(
   config: AssessmentConfig<TForm>,
 ): AssessmentConfig<AssessmentForm> {
@@ -20,7 +16,6 @@ export function sumTilePoints(questions: QuestionDef[], form: AssessmentForm, pr
   }, 0);
 }
 
-// Builds answer options with the given points, e.g. opts({ no: 0, yes: 2 })
 export function opts(points: Record<string, number>) {
   return Object.entries(points).map(([value, p]) => ({ value, points: p }));
 }

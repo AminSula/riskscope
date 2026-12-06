@@ -1,4 +1,3 @@
-// Albanian texts for the heart attack risk check.
 import type { heart as En } from '../en/heart';
 
 export const heart: typeof En = {

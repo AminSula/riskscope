@@ -6,7 +6,6 @@ import java.util.Map;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-/** One press of "See my result" on one check. Saved results are never changed, only added or deleted. */
 @Entity
 @Table(name = "results")
 public class Result {
@@ -30,24 +29,20 @@ public class Result {
     @Column(name = "tier_label", nullable = false, length = 100)
     private String tierLabel;
 
-    /** The answers this result was based on (null for results saved before snapshots existed). */
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private Map<String, Object> answers;
 
-    /** The profile this result was based on (null for older results). */
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private Map<String, Object> profile;
 
     @Column(name = "calculated_at", nullable = false)
-    // Postgres keeps microseconds, so round now() the same way: the time we return equals the time stored.
+    // Rounded to microseconds like Postgres
     private Instant calculatedAt = Instant.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS);
 
-    // Empty constructor that JPA needs
     protected Result() {}
 
-    // A new result, stamped with the current time
     public Result(Long userId, String assessmentKey, int total, String tierKey, String tierLabel,
                   Map<String, Object> answers, Map<String, Object> profile) {
         this.userId = userId;
@@ -59,7 +54,6 @@ public class Result {
         this.profile = profile;
     }
 
-    // Getters
     public Long getId() { return id; }
     public String getAssessmentKey() { return assessmentKey; }
     public int getTotal() { return total; }

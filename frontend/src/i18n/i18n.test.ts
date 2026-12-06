@@ -3,14 +3,12 @@ import { en } from './en';
 import { sq } from './sq';
 import { ASSESSMENTS } from '../assessments';
 
-// Every key path in a nested object, e.g. "home.start"
 function keys(obj: object, prefix = ''): string[] {
   return Object.entries(obj).flatMap(([k, v]) =>
     v && typeof v === 'object' && !Array.isArray(v) ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`],
   );
 }
 
-// Reads a value by its key path
 function get(obj: object, path: string): unknown {
   return path.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], obj);
 }

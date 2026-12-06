@@ -12,7 +12,6 @@ interface QuestionCardProps {
   children: ReactNode;
 }
 
-// A card with one question and its answers (the list view)
 export function QuestionCard({ number, prompt, helper, icon, answered, children }: QuestionCardProps) {
   const { t } = useTranslation();
   return (

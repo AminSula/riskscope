@@ -3,7 +3,6 @@ import { ASSESSMENTS } from '../assessments';
 import type { ResultsLog } from '../models/results-log';
 import { dueChecks } from './reminders';
 
-// A results log with one result per check, `days` ago
 function logWith(days: Record<string, number>, now: Date): ResultsLog {
   return Object.fromEntries(
     Object.entries(days).map(([key, d]) => {

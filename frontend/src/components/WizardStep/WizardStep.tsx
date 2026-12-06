@@ -11,11 +11,9 @@ import styles from './WizardStep.module.scss';
 interface WizardStepProps {
   step: Step;
   engine: AssessmentEngine;
-  /** 1 when moving forward, -1 when going back: the side the question slides in from. */
   direction?: 1 | -1;
 }
 
-// The question text and help text of a step
 function stepTexts(step: Step, engine: AssessmentEngine, t: ReturnType<typeof useTranslation>['t']) {
   const { config, form, profile } = engine;
   switch (step.kind) {
@@ -40,7 +38,6 @@ function stepTexts(step: Step, engine: AssessmentEngine, t: ReturnType<typeof us
   }
 }
 
-// One question page: the question and the right kind of input. Nothing moves on by itself.
 export function WizardStep({ step, engine, direction = 1 }: WizardStepProps) {
   const { t } = useTranslation();
   const { icon, prompt, helper } = stepTexts(step, engine, t);
@@ -64,7 +61,6 @@ export function WizardStep({ step, engine, direction = 1 }: WizardStepProps) {
   );
 }
 
-// The answers of a step: profile input, answer tiles or a number box
 function StepInput({ step, engine }: Omit<WizardStepProps, 'direction'>) {
   const { t } = useTranslation();
   const check = engine.config.key;

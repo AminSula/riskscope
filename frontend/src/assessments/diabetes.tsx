@@ -27,12 +27,11 @@ const defaultForm: DiabetesForm = {
   waistMeasurement: null,
 };
 
-// Follows the official AUSDRISK form. Texts live in i18n/<lang>/diabetes.ts.
+// Follows the official AUSDRISK form
 const QUESTIONS: QuestionDef[] = [
   { field: 'descent', fact: 'descent', icon: 'family', options: opts({ no: 0, yes: 2 }) },
   { field: 'birthplace', fact: 'birthplace', icon: 'globe', options: opts({ asia: 2, 'mena-se': 2, other: 0 }) },
   { field: 'historywithdiabetes', fact: 'familyDiabetes', icon: 'family', options: opts({ no: 0, yes: 3 }) },
-  // Women also get "or pregnancy" in the question (gestational diabetes counts).
   {
     field: 'glucosehistory',
     fact: 'highGlucoseEver',
@@ -45,7 +44,6 @@ const QUESTIONS: QuestionDef[] = [
   { field: 'physicalactivity', icon: 'activity', options: opts({ yes: 0, no: 2 }) },
 ];
 
-// Points for age (AUSDRISK bands)
 function agePoints(age: number | null): number {
   const a = age ?? 0;
   if (a < 35) return 0;
@@ -55,9 +53,7 @@ function agePoints(age: number | null): number {
   return 8;
 }
 
-// Points for waist size; lower cut-offs for people of Asian or Aboriginal descent.
-// The descent question also covers Pacific Islander and Māori people, so they get the lower cut-offs too
-// (AUSDRISK keeps those for Asian, Aboriginal and Torres Strait Islander people). The footnote says so.
+// Lower waist cut-offs for Asian, Aboriginal, Pacific Islander and Māori descent
 function waistPoints(f: DiabetesForm, profile: UserProfile): number {
   const waist = f.waistMeasurement ?? 0;
   const asian = f.birthplace === 'asia' || f.descent === 'yes';
@@ -68,7 +64,6 @@ function waistPoints(f: DiabetesForm, profile: UserProfile): number {
   return 0;
 }
 
-// Advice text for each result band
 function DiabetesAdvice({ tierKey, total, details }: AdviceProps<DiabetesForm>) {
   const { t } = useTranslation();
   switch (tierKey) {
@@ -101,8 +96,7 @@ export const diabetes = defineAssessment<DiabetesForm>({
       example: 90,
     },
   ],
-  maxScore: 38, // 8 age + 3 male + 2 descent + 2 birthplace + 3 + 6 + 2 + 2 smoking + 1 + 2 + 7 waist
-  // Adds up age, sex, smoking, the answers and waist size
+  maxScore: 38,
   computeTotal: (f, profile) =>
     agePoints(profile.age) +
     (profile.gender === 'male' ? 3 : 0) +
@@ -115,7 +109,6 @@ export const diabetes = defineAssessment<DiabetesForm>({
     { key: 'high', max: Infinity, gaugeTier: 'high' },
   ],
   Advice: DiabetesAdvice,
-  // Picks tips that match the answers
   tips: (f, profile) => [
     ...(f.physicalactivity === 'no' ? ['activity'] : []),
     ...(f.vegfruit === 'noteveryday' ? ['vegfruit'] : []),

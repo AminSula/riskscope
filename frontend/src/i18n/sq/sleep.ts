@@ -1,4 +1,3 @@
-// Albanian texts for the sleep quality check.
 import type { sleep as En } from '../en/sleep';
 
 export const sleep: typeof En = {

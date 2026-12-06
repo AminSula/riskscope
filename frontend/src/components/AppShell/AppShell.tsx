@@ -11,16 +11,13 @@ import { QuickToggles } from '../QuickToggles';
 import { Loading } from '../Loading';
 import styles from './AppShell.module.scss';
 
-/** Below this width the sidebar is a drawer (same as the 900px rule in AppShell.module.scss). */
 const DRAWER_QUERY = '(max-width: 900px)';
 
-// True while the screen is narrow enough for the drawer, updated when the window is resized
 function useIsDrawer() {
   const [drawer, setDrawer] = useState(() => window.matchMedia?.(DRAWER_QUERY).matches ?? false);
   useEffect(() => {
     const query = window.matchMedia?.(DRAWER_QUERY);
     if (!query) return;
-    // Follows the screen width
     const onChange = () => setDrawer(query.matches);
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
@@ -28,16 +25,13 @@ function useIsDrawer() {
   return drawer;
 }
 
-// Sidebar with five links and the user menu (a drawer on phones), the language and theme buttons, and the main area where each page appears
 export function AppShell() {
   const { t } = useTranslation();
   const dueCount = useDueChecks().length;
   const online = useOnline();
   const [menuOpen, setMenuOpen] = useState(false);
-  // The dark layer behind the phone menu fades out instead of vanishing
   const scrim = usePresence(menuOpen);
   const { pathname } = useLocation();
-  // A single check's page still counts as being on Checks
   const checksActive = pathname === '/checks' || pathname.startsWith('/assessments/');
   const mainRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -56,7 +50,6 @@ export function AppShell() {
     wasOpen.current = menuOpen;
   }, [menuOpen]);
 
-  // On every page change: close the phone menu and scroll back to the top
   useEffect(() => {
     setMenuOpen(false);
     mainRef.current?.scrollTo({ top: 0 });
@@ -64,7 +57,6 @@ export function AppShell() {
 
   // Slides the highlight behind the active link
   useLayoutEffect(() => {
-    // Moves the highlight to the link of the current page
     const place = () => {
       const active = navRef.current?.querySelector<HTMLElement>('a[aria-current="page"]');
       setIndicator(active ? { top: active.offsetTop, height: active.offsetHeight } : null);
@@ -74,17 +66,13 @@ export function AppShell() {
     return () => window.removeEventListener('resize', place);
   }, [pathname, t]);
 
-  // Escape closes the phone menu
   useEffect(() => {
     if (!menuOpen) return;
-    // Closes on Escape
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  // A nav link with its icon, and a small count when something needs you (checks due again).
-  // `active` decides the highlight by hand, so Checks stays lit on a single check's page.
   const link = (to: string, icon: string, label: string, active?: boolean, badge = 0) => {
     const inner = (
       <>
@@ -175,16 +163,13 @@ export function AppShell() {
       )}
 
       <main className={styles.main} ref={mainRef}>
-        {/* Language and theme, at the top right of every page (in the top bar on phones) */}
         <QuickToggles className={`${styles.quick} no-print`} />
         {!online && (
           <p className={`${styles.offline} no-print`} role="status">
             <Icon name="wifi-off" size={16} /> {t('offline.banner')}
           </p>
         )}
-        {/* key: the page fades in again on every route change */}
         <div className={`${styles.mainInner} page-enter`} key={pathname}>
-          {/* While a page's code loads for the first time, a placeholder shows inside the layout */}
           <Suspense fallback={<Loading />}>
             <Outlet />
           </Suspense>

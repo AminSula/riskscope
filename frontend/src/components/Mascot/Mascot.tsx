@@ -17,17 +17,12 @@ const ink = {
 } as const;
 const face = { stroke: 'currentColor', strokeWidth: 2.5, fill: 'none', strokeLinecap: 'round' } as const;
 
-// The little doctor drawn in lines, with a face that matches the mood
 export function Mascot({ mood = 'neutral', size = 72 }: MascotProps) {
   return (
     <svg width={size} height={size * 1.05} viewBox="0 0 100 100" className={styles.mascot} aria-hidden="true">
-      {/* coat */}
       <path d="M14 94 C14 68 30 55 30 55 C30 55 40 66 50 66 C60 66 70 55 70 55 C70 55 86 68 86 94 Z" {...ink} />
-      {/* head */}
       <path d="M30 30 C30 16 39 8 50 8 C61 8 70 16 70 30 C70 46 61 60 50 60 C39 60 30 46 30 30 Z" {...ink} />
-      {/* hair */}
       <path d="M31 24 C36 16 42 20 50 22 C58 24 64 18 69 25" {...ink} />
-      {/* stethoscope */}
       <path d="M34 58 C34 66 34 72 40 76" {...ink} />
       <path d="M66 58 C66 65 68 68 68 72" {...ink} />
       <path d="M40 76 C40 84 46 90 54 88 C60 86 62 80 58 76" {...ink} />
@@ -38,7 +33,6 @@ export function Mascot({ mood = 'neutral', size = 72 }: MascotProps) {
   );
 }
 
-// The mouth (and thought bubbles) for each mood
 function MascotFace({ mood }: { mood: MascotMood }) {
   switch (mood) {
     case 'happy':
@@ -59,7 +53,6 @@ function MascotFace({ mood }: { mood: MascotMood }) {
   }
 }
 
-// Happy for low risk, thinking for moderate, concerned for high
 export function moodForTier(tier: GaugeTier): MascotMood {
   if (tier === 'low') return 'happy';
   if (tier === 'moderate') return 'thinking';

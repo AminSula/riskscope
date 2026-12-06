@@ -4,7 +4,6 @@ import { formatDate, formatLongDay, nudgeText, weekdayNames } from './date';
 
 const t = i18n.t.bind(i18n);
 const NOW = new Date(2026, 11, 5, 12, 0);
-// An ISO date this many days before NOW
 const daysAgo = (n: number) => new Date(NOW.getTime() - n * 86_400_000).toISOString();
 
 describe('nudgeText', () => {

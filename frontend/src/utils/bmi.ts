@@ -1,4 +1,4 @@
-/** WHO adult BMI categories. `key` is the translation (bmi.<key>), `tone` maps to the tier colours. */
+/** WHO adult BMI categories */
 export function bmiCategory(bmi: number): { key: string; tone: 'low' | 'moderate' | 'high' } | null {
   if (!bmi) return null;
   if (bmi < 18.5) return { key: 'underweight', tone: 'moderate' };

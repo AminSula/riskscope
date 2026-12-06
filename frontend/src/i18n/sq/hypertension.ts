@@ -1,4 +1,3 @@
-// Albanian texts for the hypertension risk check.
 import type { hypertension as En } from '../en/hypertension';
 
 export const hypertension: typeof En = {

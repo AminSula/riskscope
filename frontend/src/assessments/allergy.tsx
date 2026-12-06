@@ -33,19 +33,16 @@ const defaultForm: AllergyForm = {
 
 const SYMPTOM = opts({ none: 0, mild: 1, moderate: 2, severe: 3 });
 
-// Symptom scores plus the ARIA questions (how long, how much it affects you). Texts: i18n/<lang>/allergy.ts
 const QUESTIONS: QuestionDef[] = [
   { field: 'sneezing', icon: 'flower', options: SYMPTOM },
   { field: 'nose', icon: 'nose', options: SYMPTOM },
   { field: 'eyes', icon: 'eye', options: SYMPTOM },
   { field: 'days', icon: 'calendar', options: opts({ few: 0, most: 2 }) },
-  // Only asked when symptoms come on most days
   { field: 'weeks', icon: 'calendar', options: opts({ few: 0, many: 2 }), showIf: (f) => f.days === 'most' },
   { field: 'sleep', icon: 'moon', options: opts({ no: 0, yes: 2 }) },
   { field: 'daily', icon: 'activity', options: opts({ no: 0, yes: 2 }) },
   { field: 'chest', icon: 'lungs', options: opts({ no: 0, yes: 3 }) },
   { field: 'meds', icon: 'pill', options: opts({ no: 0, yes: 0 }) },
-  // Only asked when you take medicine
   {
     field: 'medsHelp',
     icon: 'pill',
@@ -54,7 +51,6 @@ const QUESTIONS: QuestionDef[] = [
   },
 ];
 
-// Advice for the band, plus an asthma note when the chest is affected
 function AllergyAdvice({ tierKey, form, details, callout }: AdviceProps<AllergyForm>) {
   const { t } = useTranslation();
   return (
@@ -66,7 +62,6 @@ function AllergyAdvice({ tierKey, form, details, callout }: AdviceProps<AllergyF
   );
 }
 
-// Is this symptom moderate or worse?
 const bad = (v: Level) => v === 'moderate' || v === 'severe';
 
 export const allergy = defineAssessment<AllergyForm>({
@@ -75,8 +70,7 @@ export const allergy = defineAssessment<AllergyForm>({
   defaultForm,
   questions: QUESTIONS,
   profileFields: [],
-  maxScore: 22, // 3 × 3 symptoms + 2 + 2 + 2 + 2 + 3 + 2
-  // Adds up the answers (skipped questions count 0)
+  maxScore: 22,
   computeTotal: (f, profile) => sumTilePoints(QUESTIONS, f, profile),
   tiers: [
     { key: 'mild', max: 6, gaugeTier: 'low' },
@@ -84,7 +78,6 @@ export const allergy = defineAssessment<AllergyForm>({
     { key: 'severe', max: Infinity, gaugeTier: 'high' },
   ],
   Advice: AllergyAdvice,
-  // Picks tips that match the answers
   tips: (f) => [
     ...(f.daily === 'yes' || bad(f.sneezing) || bad(f.nose) ? ['pollen'] : []),
     ...(f.sleep === 'yes' ? ['bedroom'] : []),

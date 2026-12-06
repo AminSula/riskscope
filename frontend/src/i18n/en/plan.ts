@@ -1,4 +1,3 @@
-// English texts for the exercise and diet page
 export const plan = {
   title: 'Exercise and diet',
   tipsTitle: 'Tips for you',

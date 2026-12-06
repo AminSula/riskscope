@@ -1,23 +1,18 @@
-// Picks exercise, food and habit tips from the user's own results and profile
 import type { GaugeTier } from '../models/assessment';
 import type { UserProfile } from '../models/user-profile';
 
 export type PlanArea = 'move' | 'eat' | 'habits';
 
-/** Why a tip was picked: a check's result, or something in the profile. */
 export type PlanReason = { kind: 'check'; key: string; tier: GaugeTier } | { kind: 'bmi' | 'smoking' };
 
-/** One tip. Texts: plan.tips.<id>.title and .text */
 export interface PlanTip {
   id: string;
   area: PlanArea;
   icon: string;
   reasons: PlanReason[];
-  /** A high result is behind it, so the tip says to talk to a doctor first. */
   doctor: boolean;
 }
 
-/** Each tip's section and icon. */
 const TIPS: Record<string, { area: PlanArea; icon: string }> = {
   walk30: { area: 'move', icon: 'walk' },
   afterMeals: { area: 'move', icon: 'walk' },
@@ -44,7 +39,6 @@ const TIPS: Record<string, { area: PlanArea; icon: string }> = {
   smokingQuit: { area: 'habits', icon: 'cigarette' },
 };
 
-/** Tips for a check whose result is moderate or high. */
 const BY_CHECK: Record<string, string[]> = {
   diabetes: ['walk30', 'afterMeals', 'fibre', 'sugaryDrinks'],
   heart: ['walk30', 'strength', 'mediterranean', 'alcohol'],
@@ -55,21 +49,17 @@ const BY_CHECK: Record<string, string[]> = {
   cold: ['restWhenIll', 'warmFluids'],
 };
 
-/** When every result is low: a few tips to keep it that way. */
 const KEEP_UP = ['walk30', 'mediterranean', 'sleepSchedule'];
 
-// The keep-it-up tips, without a reason
 export function keepUpTips(): PlanTip[] {
   return KEEP_UP.map((id) => ({ id, ...TIPS[id], reasons: [], doctor: false }));
 }
 
-/** The latest result band of each check that has one. */
 export type PlanInput = { key: string; tier: GaugeTier }[];
 
-// Every tip that fits the results and profile, the most urgent first, each listed once with all its reasons
+// Every tip that fits, most urgent first, each listed once with all its reasons
 export function buildPlan(results: PlanInput, profile: UserProfile, bmi: number): PlanTip[] {
   const tips = new Map<string, PlanTip>();
-  // Adds a tip, or one more reason to a tip already picked
   const add = (id: string, reason: PlanReason) => {
     const tip = tips.get(id) ?? { id, ...TIPS[id], reasons: [], doctor: false };
     tip.reasons.push(reason);
@@ -77,7 +67,6 @@ export function buildPlan(results: PlanInput, profile: UserProfile, bmi: number)
     tips.set(id, tip);
   };
 
-  // High results first, so their tips come first
   const flagged = results
     .filter((r) => r.tier !== 'low')
     .sort((a, b) => (a.tier === 'high' ? -1 : b.tier === 'high' ? 1 : 0));

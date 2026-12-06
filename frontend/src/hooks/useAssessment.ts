@@ -15,31 +15,22 @@ import {
 } from '../utils/assessment';
 import { factValue, withFacts } from '../utils/facts';
 
-/**
- * Everything one check page needs: its answers, the score and the actions.
- * While the questions are open the score is live; once a result is saved it is frozen, and so are
- * the answers and profile it shows (taken from the result itself, not from today's profile).
- * Each page that calls it gets its own state.
- */
+// One check page's answers, score and actions. Once a result is saved, its score and answers are frozen.
 export function useAssessment(config: AssessmentConfig<AssessmentForm>) {
   const { t } = useTranslation();
   const { profile, setFact } = useUserProfile();
   const { log, record } = useResultsLog();
   const { answers, update } = useAssessmentAnswers();
-  // True while taking the check again. Kept on this page only, so leaving half-way keeps the old result.
   const [retaking, setRetaking] = useState(false);
 
-  // Saved answers, with defaults for questions added later, and the lasting answers from the profile on top
   const saved = answers[config.key];
   const form = useMemo(
     () => withFacts(config, { ...config.defaultForm, ...saved?.answers }, profile),
     [config, saved, profile],
   );
-  // The newest saved result; the page shows it read-only until the user takes the check again
   const latest = log[config.key]?.latest ?? null;
   const hasCalculated = (saved?.calculated ?? false) && latest !== null && !retaking;
 
-  // The answers and profile the saved result was based on. Older results have none: they show today's.
   const snapshot = useMemo(
     () =>
       hasCalculated && latest?.answers
@@ -51,7 +42,6 @@ export function useAssessment(config: AssessmentConfig<AssessmentForm>) {
     [hasCalculated, latest, config],
   );
 
-  // Only the questions that apply right now count (conditional ones may be hidden)
   const ownFields = [
     ...visibleQuestions(config, form, profile).map((q) => q.field),
     ...visibleNumberFields(config, form, profile).map((nf) => nf.field),
@@ -62,9 +52,7 @@ export function useAssessment(config: AssessmentConfig<AssessmentForm>) {
   const totalCount = ownFields.length + config.profileFields.length;
   const allFilled = answeredCount === totalCount;
 
-  // Live score from the current answers: used while answering, and saved by "See my result"
   const live = computeResult(config, form, profile);
-  // On the result page the score comes from the history, so it can't change on its own
   const { total, tier } = (hasCalculated && savedResult(config, latest)) || live;
   const tierLabel = t(`assess.${config.key}.tiers.${tier.key}`);
 
@@ -76,7 +64,6 @@ export function useAssessment(config: AssessmentConfig<AssessmentForm>) {
     }
   }, [config, saved, profile, setFact]);
 
-  // Saves one answer; a lasting one is also saved on the profile
   const setField = useCallback(
     (field: string, value: string | number | null) => {
       const fact = config.questions.find((q) => q.field === field)?.fact;
@@ -89,7 +76,6 @@ export function useAssessment(config: AssessmentConfig<AssessmentForm>) {
     [update, setFact, config],
   );
 
-  // Saves the live score, with the answers and profile behind it, as a new history entry and shows it locked
   const calculate = () => {
     if (!allFilled) return;
     const liveLabel = t(`assess.${config.key}.tiers.${live.tier.key}`);
@@ -98,10 +84,8 @@ export function useAssessment(config: AssessmentConfig<AssessmentForm>) {
     setRetaking(false);
   };
 
-  // Opens the questions again with the last answers filled in. Nothing is saved until "See my result".
   const takeAgain = () => setRetaking(true);
 
-  // Leaves the questions and shows the saved result again (only when there is one)
   const backToResult = () => {
     if (!latest) return;
     setRetaking(false);
@@ -112,11 +96,9 @@ export function useAssessment(config: AssessmentConfig<AssessmentForm>) {
 
   return {
     config,
-    // On the result page: what the result was based on. While answering: the current answers and profile.
     form: snapshot?.form ?? form,
     profile: snapshot?.profile ?? profile,
     setField,
-    // Checks if one question has a usable answer
     isAnswered: (field: string) => isFieldAnswered(config, form, field),
     answeredCount,
     totalCount,
@@ -132,5 +114,4 @@ export function useAssessment(config: AssessmentConfig<AssessmentForm>) {
   };
 }
 
-/** What useAssessment returns, for typing props. */
 export type AssessmentEngine = ReturnType<typeof useAssessment>;

@@ -14,7 +14,6 @@ import { OverallTrend } from './OverallTrend';
 import { WelcomeCard } from './WelcomeCard';
 import styles from './HomePage.module.scss';
 
-// Good morning / afternoon / evening, by the clock
 function greetingKey(now = new Date()) {
   const h = now.getHours();
   if (h >= 5 && h < 12) return 'home.morning';
@@ -22,8 +21,6 @@ function greetingKey(now = new Date()) {
   return 'home.evening';
 }
 
-// The start page: today's focus (with any other due checks), today's tips, every result and the overall trend.
-// Before the first check it shows a short welcome instead.
 export function HomePage() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
@@ -40,7 +37,6 @@ export function HomePage() {
     </header>
   );
 
-  // New user: no results yet
   if (taken.length === 0) {
     return (
       <div>
@@ -65,8 +61,6 @@ export function HomePage() {
     );
   }
 
-  // On a wide screen: the rings on the left, tips and the overall line on the right.
-  // On a phone everything stacks in the order written here: tips first, then the rings.
   return (
     <div>
       {header}

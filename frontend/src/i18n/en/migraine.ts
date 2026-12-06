@@ -1,4 +1,3 @@
-// English texts for the migraine check.
 export const migraine = {
   name: 'Migraine',
   description: 'Do your headaches look like migraine?',

@@ -2,10 +2,6 @@ import type { AssessmentConfig, AssessmentForm } from '../models/assessment';
 import { bmiOf, type UserProfile } from '../models/user-profile';
 import { scoringInputs } from './assessment';
 
-/**
- * Translation keys of the tips that fit these answers: the assessment's own tips first,
- * then profile tips (smoking, weight) when the assessment uses those profile fields.
- */
 export function tipsFor(
   config: AssessmentConfig<AssessmentForm>,
   form: AssessmentForm,

@@ -13,24 +13,15 @@ import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-/**
- * Creates and checks JWTs (JSON Web Tokens).
- *
- * A JWT is a small signed string. Ours says "this is user 7, called amin, valid until <date>".
- * Only the server knows the secret, so nobody can change the user id inside without breaking the
- * signature. That's why the server can trust it without storing it anywhere.
- */
 @Service
 public class JwtService {
 
     private final SecretKey key;
     private final Duration validFor;
 
-    // Reads the secret and how long tokens last from application.properties
     public JwtService(
             @Value("${riskscope.jwt.secret}") String secret,
             @Value("${riskscope.jwt.valid-days}") long validDays) {
-        // HMAC-SHA256 needs a key of at least 32 bytes; Keys.hmacShaKeyFor throws if it's shorter.
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.validFor = Duration.ofDays(validDays);
     }
@@ -47,7 +38,7 @@ public class JwtService {
                 .compact();
     }
 
-    /** The user id inside a valid token, or empty if the token is fake, changed or expired. */
+    // User id from a valid token, or empty
     public Optional<Long> userIdFrom(String token) {
         try {
             Claims claims = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();

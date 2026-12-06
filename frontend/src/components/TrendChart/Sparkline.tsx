@@ -1,9 +1,7 @@
-// A tiny line of the scores, oldest to newest, for the closed history cards (decoration only)
 export function Sparkline({ values, max, className }: { values: number[]; max: number; className?: string }) {
   const w = 72;
   const h = 24;
   const pad = 3;
-  // Spreads the points across the width; a higher score sits higher
   const points = values.map((v, i) => {
     const x = pad + (i / Math.max(1, values.length - 1)) * (w - pad * 2);
     const y = h - pad - (Math.min(v, max) / Math.max(1, max)) * (h - pad * 2);

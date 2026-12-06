@@ -3,18 +3,15 @@ import { MOTION_EASE, MOTION_MS, prefersReducedMotion } from '../../utils/motion
 
 interface SmoothHeightProps {
   className?: string;
-  /** Class for the content box inside, e.g. a grid with gaps. */
   innerClassName?: string;
   children: ReactNode;
 }
 
-// A box that grows and shrinks smoothly when what is inside it changes (a list gets longer, read view turns into edit view).
-// A change of width (window resized, phone turned) doesn't animate.
+// Animates its height when the content changes (width changes don't animate)
 export function SmoothHeight({ className, innerClassName, children }: SmoothHeightProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
 
-  // Watches the content's size and slides the box from its old height to the new one
   useLayoutEffect(() => {
     const box = boxRef.current;
     const inner = innerRef.current;
@@ -28,7 +25,6 @@ export function SmoothHeight({ className, innerClassName, children }: SmoothHeig
     const observer = new ResizeObserver(() => {
       const height = inner.offsetHeight;
       const width = inner.offsetWidth;
-      // Mid-slide, start from where the box is right now
       const from = running ? box.getBoundingClientRect().height : lastHeight;
       const sameWidth = width === lastWidth;
       lastHeight = height;
@@ -42,14 +38,12 @@ export function SmoothHeight({ className, innerClassName, children }: SmoothHeig
         easing: MOTION_EASE,
       });
       running = animation;
-      // Once there, the box goes back to its natural height and shows anything that sticks out
       animation.onfinish = () => {
         running = null;
         box.style.overflow = '';
       };
     });
     observer.observe(inner);
-    // Stops watching when the box leaves the page
     return () => {
       observer.disconnect();
       running?.cancel();
@@ -59,7 +53,6 @@ export function SmoothHeight({ className, innerClassName, children }: SmoothHeig
 
   return (
     <div ref={boxRef} className={className}>
-      {/* flow-root (or the given grid) keeps the children's margins inside, so the measured height is the real one */}
       <div ref={innerRef} className={innerClassName} style={innerClassName ? undefined : { display: 'flow-root' }}>
         {children}
       </div>

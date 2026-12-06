@@ -13,23 +13,19 @@ import { Collapse } from '../../components/Collapse';
 import { SmoothHeight } from '../../components/SmoothHeight';
 import styles from './PlanPage.module.scss';
 
-/** The three areas, each with its tab icon. */
 const AREAS: { area: PlanArea; icon: string }[] = [
   { area: 'move', icon: 'walk' },
   { area: 'eat', icon: 'salad' },
   { area: 'habits', icon: 'refresh' },
 ];
 
-/** How many of the most urgent tips get a star. */
 const TOP_COUNT = 3;
 
-// "My week" first, then a short list of tips picked from your results, one area at a time
 export function PlanPage() {
   const { t, i18n } = useTranslation();
   const { taken, allGood, tips } = usePlan();
   const week = useMyWeek();
   const areas = AREAS.filter(({ area }) => tips.some((tip) => tip.area === area));
-  // The tab starts on the area of the most urgent tip
   const [tab, setTab] = useState<PlanArea>(tips[0]?.area ?? 'move');
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -38,7 +34,6 @@ export function PlanPage() {
   const listed = tips.filter((tip) => tip.area === active);
   const highCount = taken.filter((r) => r.tier === 'high').length;
 
-  // The small label naming why a tip was picked
   const reasonChip = (r: PlanReason, i: number) => {
     if (r.kind !== 'check')
       return (
@@ -54,7 +49,6 @@ export function PlanPage() {
     );
   };
 
-  // One tip row: tap the title to open its text, tap + to add it to your week
   const tipRow = (tip: PlanTip) => {
     const added = week.chosen.includes(tip.id);
     const isOpen = openId === tip.id;
@@ -93,7 +87,6 @@ export function PlanPage() {
             <Icon name={added ? 'check' : 'plus'} size={16} />
           </button>
         </div>
-        {/* The text slides open under the title */}
         <Collapse open={isOpen} id={bodyId} className={styles.tipBody}>
           <p>{t(`plan.tips.${tip.id}.text`)}</p>
           {tip.reasons.length > 0 && <div className={styles.reasons}>{tip.reasons.map(reasonChip)}</div>}
@@ -126,7 +119,6 @@ export function PlanPage() {
   const days = weekdayNames(i18n.language);
   const today = weekdayIndex();
 
-  // Arrow keys move between the area tabs, like other tab lists
   const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
     const i = areas.findIndex((a) => a.area === active);
@@ -140,7 +132,6 @@ export function PlanPage() {
     <>
       <PageHeader icon="salad" title={t('plan.title')} intro={t('plan.intro')} />
 
-      {/* High results: the doctor note goes on top as a banner so it isn't missed */}
       {highCount > 0 && (
         <p className={styles.banner} role="note">
           <Icon name="stethoscope" size={18} />
@@ -149,10 +140,8 @@ export function PlanPage() {
       )}
 
       <div className={styles.layout}>
-        {/* First on a phone; on a wide screen it moves to the right and stays in view */}
         <aside className={styles.week} aria-labelledby="my-week">
           <h2 id="my-week">{t('plan.week.title')}</h2>
-          {/* Adding or removing a tip grows and shrinks the card smoothly */}
           <SmoothHeight>
             {week.chosen.length === 0 ? (
               <p className={styles.weekEmpty}>{t('plan.week.empty', { count: MAX_WEEK_TIPS })}</p>
@@ -187,7 +176,6 @@ export function PlanPage() {
                                 .join(' ')}
                               aria-pressed={ticked.includes(i)}
                               aria-label={days.long[i]}
-                              // Days still to come can't be ticked yet
                               disabled={i > today}
                               onClick={() => week.toggleDay(id, i)}
                             >
@@ -199,7 +187,6 @@ export function PlanPage() {
                     );
                   })}
                 </ul>
-                {/* Full week: say so here, since the greyed + buttons can't explain it on a phone */}
                 {week.full && <p className={styles.weekFull}>{t('plan.week.full', { count: MAX_WEEK_TIPS })}</p>}
               </>
             )}
@@ -240,7 +227,6 @@ export function PlanPage() {
           </div>
 
           <div role="tabpanel" id="plan-panel" aria-labelledby={`plan-tab-${active}`}>
-            {/* The panel grows or shrinks smoothly to the new tab's list; key: the rows fade in again */}
             <SmoothHeight className={styles.tipsBox}>
               <ul className={styles.tips} key={active}>
                 {listed.map(tipRow)}

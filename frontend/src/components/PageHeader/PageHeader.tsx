@@ -8,15 +8,11 @@ interface PageHeaderProps {
   title: string;
   intro?: string;
   icon?: string;
-  /** Small line under the intro, e.g. "9 questions, about 3 minutes". */
   meta?: string;
-  /** Show the "All checks" link back to the Checks page. */
   back?: boolean;
-  /** Buttons on the right. */
   actions?: ReactNode;
 }
 
-// The title block at the top of a page
 export function PageHeader({ title, intro, icon, meta, back = false, actions }: PageHeaderProps) {
   const { t } = useTranslation();
   return (

@@ -14,10 +14,8 @@ import { AnswerList } from '../AnswerList';
 import { Mascot, moodForTier } from '../Mascot';
 import styles from './ResultPanel.module.scss';
 
-/** At most this many tips on the result page; the Plan page has the rest. */
 export const TOP_TIPS = 3;
 
-// The saved result, read-only: one calm column on a phone, score left and the rest right on a wide screen
 export function ResultPanel({ engine }: { engine: AssessmentEngine }) {
   const { t, i18n } = useTranslation();
   const { config, total, tier, tierLabel, form, profile, latest } = engine;
@@ -29,7 +27,6 @@ export function ResultPanel({ engine }: { engine: AssessmentEngine }) {
 
   return (
     <div className={styles.page}>
-      {/* On a wide screen the score sits on the left and stays in view; on a phone it is simply first */}
       <div className={styles.side}>
         <section className={styles.hero} aria-labelledby="result-title">
           <div className={styles.head}>
@@ -114,7 +111,6 @@ export function ResultPanel({ engine }: { engine: AssessmentEngine }) {
   );
 }
 
-// Take again and Print: inside the score card on a wide screen, under the tips on a phone
 function Actions({ engine, className }: { engine: AssessmentEngine; className: string }) {
   const { t } = useTranslation();
   return (
@@ -129,7 +125,6 @@ function Actions({ engine, className }: { engine: AssessmentEngine; className: s
   );
 }
 
-// A section that starts folded; the title opens and closes it
 function Fold({ icon, title, children }: { icon: string; title: string; children: ReactNode }) {
   return (
     <details className={styles.fold}>
@@ -143,14 +138,11 @@ function Fold({ icon, title, children }: { icon: string; title: string; children
   );
 }
 
-// The check's full advice, with the extra part shown in a soft box (on screen and when printing)
 export function AdviceView({ engine }: { engine: AssessmentEngine }) {
   const { config, total, tier, form, profile } = engine;
   const { Advice } = config;
 
-  // Extra advice, shown in a soft box
   const details = (content: ReactNode) => <div className={styles.adviceDetails}>{content}</div>;
-  // A highlighted note
   const callout = (content: ReactNode) => (
     <p className={styles.callout}>
       <Icon name="info" size={16} />
@@ -161,7 +153,6 @@ export function AdviceView({ engine }: { engine: AssessmentEngine }) {
   return <Advice total={total} tierKey={tier.key} form={form} profile={profile} details={details} callout={callout} />;
 }
 
-// "Tips for you": advice picked from your own answers
 export function TipList({ tips }: { tips: string[] }) {
   const { t } = useTranslation();
   if (tips.length === 0) return null;
@@ -179,7 +170,6 @@ export function TipList({ tips }: { tips: string[] }) {
   );
 }
 
-// The check's footnote (if any) and the "not a diagnosis" note
 export function Disclaimer({ check, hasFootnote }: { check: string; hasFootnote?: boolean }) {
   const { t } = useTranslation();
   return (

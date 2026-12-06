@@ -11,21 +11,16 @@ import { useAssessment } from '../../hooks/useAssessment';
 import { Wizard } from './Wizard';
 
 const cold = ASSESSMENTS_BY_KEY.cold;
-/** The answers of the saved result. */
 const THEN = { duration: '3-7', nasal: 'moderate', cough: 'moderate', fatigue: 'moderate', fever: 'low' };
 
-/** The result saves the fake server received. */
 const posts: unknown[] = [];
 
-// A fake backend with one saved cold result; it records every result save
 function fakeServer() {
   posts.length = 0;
-  // Answers one request like the Spring Boot backend would
   const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
     const path = url.replace('/api', '');
     const method = init?.method ?? 'GET';
     const body = init?.body ? JSON.parse(String(init.body)) : undefined;
-    // A JSON answer with status 200
     const json = (data: unknown) => new Response(JSON.stringify(data), { status: 200 });
     if (method === 'GET' && path === '/profile') return json({ ...defaultProfile, gender: 'male', age: 40 });
     if (method === 'GET' && path === '/answers') return json({ cold: { answers: THEN, calculated: true } });
@@ -45,7 +40,6 @@ function fakeServer() {
   vi.stubGlobal('fetch', fetchMock);
 }
 
-// The check page in short: the saved result is a "Take again" button, then the wizard
 function Page() {
   const engine = useAssessment(cold);
   if (engine.hasCalculated)
@@ -57,7 +51,6 @@ function Page() {
   return <Wizard engine={engine} />;
 }
 
-// Renders the page with the providers it needs
 function renderPage() {
   render(
     <PreferencesProvider>

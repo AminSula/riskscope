@@ -15,7 +15,6 @@ type HypertensionForm = {
 
 const defaultForm: HypertensionForm = { family: '', sodium: '', activity: '', alcohol: '', stress: '' };
 
-// Texts live in i18n/<lang>/hypertension.ts
 const QUESTIONS: QuestionDef[] = [
   { field: 'family', fact: 'familyBloodPressure', icon: 'family', options: opts({ none: 0, one: 4, multiple: 7 }) },
   { field: 'sodium', icon: 'salt', options: opts({ rare: 0, sometimes: 3, regular: 6 }) },
@@ -24,7 +23,6 @@ const QUESTIONS: QuestionDef[] = [
   { field: 'stress', icon: 'moon', options: opts({ no: 0, yes: 3 }) },
 ];
 
-// Points for age
 function agePoints(age: number | null): number {
   const a = age ?? 0;
   if (a < 40) return 0;
@@ -33,14 +31,12 @@ function agePoints(age: number | null): number {
   return 10;
 }
 
-// Points for BMI
 function bmiPoints(bmi: number): number {
   if (!bmi || bmi < 25) return 0;
   if (bmi < 30) return 3;
   return 6;
 }
 
-// Advice text for each result band
 function HypertensionAdvice({ tierKey, profile, details }: AdviceProps<HypertensionForm>) {
   const { t } = useTranslation();
   const bmi = bmiOf(profile);
@@ -77,7 +73,6 @@ export const hypertension = defineAssessment<HypertensionForm>({
   questions: QUESTIONS,
   profileFields: ['age', 'weight-height'],
   maxScore: 41,
-  // Adds up age, BMI and the answers
   computeTotal: (f, profile) => agePoints(profile.age) + bmiPoints(bmiOf(profile)) + sumTilePoints(QUESTIONS, f),
   tiers: [
     { key: 'low', max: 10, gaugeTier: 'low' },
@@ -85,7 +80,6 @@ export const hypertension = defineAssessment<HypertensionForm>({
     { key: 'high', max: Infinity, gaugeTier: 'high' },
   ],
   Advice: HypertensionAdvice,
-  // Picks tips that match the answers
   tips: (f) => [
     ...(f.sodium === 'sometimes' || f.sodium === 'regular' ? ['sodium'] : []),
     ...(f.activity === 'no' ? ['activity'] : []),

@@ -6,14 +6,12 @@ import { PreferencesProvider } from '../../context/PreferencesContext';
 import { AuthProvider } from '../../context/AuthContext';
 import { LoginPage } from './LoginPage';
 
-// Replaces fetch with one answer from the "server"
 function mockServer(status: number, body: unknown) {
   const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }
 
-// Shows the login page, with a home page to land on after signing in
 function renderLogin() {
   render(
     <PreferencesProvider>

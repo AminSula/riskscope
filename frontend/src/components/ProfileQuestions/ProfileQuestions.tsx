@@ -5,13 +5,11 @@ import { QuestionCard } from '../QuestionCard';
 import { ProfileFieldInput } from '../ProfileFieldInput';
 
 interface ProfileQuestionsProps {
-  /** Exactly the fields to show, in order (a fixed list, so cards don't vanish while typing). */
   fields: ProfileFieldKey[];
   startNumber?: number;
   helper?: string;
 }
 
-// Question cards for the shared profile fields
 export function ProfileQuestions({ fields, startNumber = 1, helper }: ProfileQuestionsProps) {
   const { t } = useTranslation();
   const { profile } = useUserProfile();

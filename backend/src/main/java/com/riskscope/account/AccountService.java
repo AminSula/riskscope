@@ -30,7 +30,6 @@ public class AccountService {
     private final ResultService resultService;
     private final PasswordEncoder passwordEncoder;
 
-    // Spring passes in the repositories and services it needs
     public AccountService(UserRepository users, UserProfileRepository profiles, AssessmentAnswersRepository answers,
                           ResultRepository results, ProfileService profileService, ResultService resultService,
                           PasswordEncoder passwordEncoder) {
@@ -43,7 +42,7 @@ public class AccountService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Collects everything stored about the user
+    // Collect user data
     @Transactional(readOnly = true)
     public Export export(Long userId) {
         User user = findUser(userId);
@@ -55,7 +54,6 @@ public class AccountService {
                 profileService.get(userId), savedAnswers, resultService.history(userId));
     }
 
-    // Deletes the profile, answers and results, but keeps the account
     @Transactional
     public void deleteData(Long userId) {
         results.deleteByUserId(userId);
@@ -63,7 +61,6 @@ public class AccountService {
         profiles.deleteById(userId);
     }
 
-    // Deletes the account; the database removes its data too (ON DELETE CASCADE)
     @Transactional
     public void deleteAccount(Long userId, String password) {
         User user = findUser(userId);
@@ -73,7 +70,6 @@ public class AccountService {
         users.delete(user);
     }
 
-    // Loads the user or answers 401 if the account no longer exists
     private User findUser(Long userId) {
         return users.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Account not found."));

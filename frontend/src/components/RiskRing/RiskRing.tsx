@@ -4,23 +4,19 @@ import { TIER_COLOR } from '../../utils/tier';
 import styles from './RiskRing.module.scss';
 
 interface RiskRingProps {
-  /** null: the check hasn't been taken yet. */
   value: number | null;
   max: number;
   tier?: GaugeTier;
   size?: number;
-  /** Read out by screen readers, e.g. "15 of 38 points: High risk". */
   label: string;
 }
 
 const STROKE = 7;
 
-// A round meter: the coloured part grows to the share of the maximum score
 export function RiskRing({ value, max, tier, size = 68, label }: RiskRingProps) {
   const r = (size - STROKE) / 2;
   const length = 2 * Math.PI * r;
   const share = value === null ? 0 : Math.min(1, Math.max(0, value / max));
-  // Starts empty and fills on the next frame, so the ring sweeps in
   const [shown, setShown] = useState(0);
   useEffect(() => {
     const id = requestAnimationFrame(() => setShown(share));

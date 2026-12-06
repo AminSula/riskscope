@@ -16,7 +16,6 @@ describe('every check', () => {
   it.each(ASSESSMENTS.map((a) => [a.key, a]))(
     '%s: scores 0 for the lowest answers and never above its max',
     (_key, a) => {
-      // Lowest-point and highest-point answer to every question
       const pick = (best: boolean) =>
         Object.fromEntries(
           a.questions.map((q) => {
@@ -66,7 +65,6 @@ describe('conditional questions', () => {
   });
 
   it('allergy: asks how many weeks only for 4+ days a week', () => {
-    // The question ids shown for a given answer to "days"
     const fields = (days: string) =>
       buildSteps(allergy, [], { ...allergy.defaultForm, days }, profile).map((s) => s.id);
     expect(fields('few')).not.toContain('weeks');

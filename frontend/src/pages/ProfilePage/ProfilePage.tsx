@@ -18,48 +18,39 @@ import styles from './ProfilePage.module.scss';
 
 const FACTS = factQuestions(ASSESSMENTS);
 
-/** The lasting questions grouped by the check they belong to, in check order. */
 const FACT_GROUPS = ASSESSMENTS.map((config) => ({
   check: config.key,
   items: FACTS.filter((f) => f.check === config.key),
 })).filter((g) => g.items.length > 0);
 
-/** Wide enough to show Health background open from the start. */
 const WIDE = '(min-width: 768px)';
 
-/** The card being edited, if any. */
 type Section = 'about' | 'background';
 
-// Checks if the screen is wide (false where the browser can't tell, like in tests)
 function isWide(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(WIDE).matches;
 }
 
-// A number that is either empty or plausible, so a typo can't be saved
 function emptyOrValid(value: number | null, range: NumberRange): boolean {
   return value === null || isInRange(value, range);
 }
 
-// Your details and lasting answers, each shown once; Edit opens a draft that only Save keeps
 export function ProfilePage() {
   const { t } = useTranslation();
   const { profile, bmi, replace } = useUserProfile();
   const { units } = usePreferences();
   const { answers, update: updateAnswers } = useAssessmentAnswers();
-  // Health background starts open on a wide screen and folded on a phone
   const [backgroundOpen, setBackgroundOpen] = useState(isWide);
   const [editing, setEditing] = useState<Section | null>(null);
   const [draft, setDraft] = useState<UserProfile>(profile);
   const answeredFacts = FACTS.filter(({ question }) => factValue(question, profile) !== undefined).length;
   const bmiCat = bmiCategory(bmi);
 
-  // Opens one card for editing, starting from the saved profile
   const startEdit = (section: Section) => {
     setDraft(profile);
     setEditing(section);
   };
 
-  // Did the draft change anything in the card being edited?
   const changed =
     editing === 'about'
       ? draft.age !== profile.age ||
@@ -73,7 +64,6 @@ export function ProfilePage() {
     emptyOrValid(draft.weightKg, RANGES.weightKg) &&
     emptyOrValid(draft.heightCm, RANGES.heightCm);
 
-  // Keeps the draft's part for the card being edited, then closes the editor
   const save = () => {
     if (editing === 'about') {
       const { age, gender, weightKg, heightCm, smokingStatus } = draft;
@@ -95,7 +85,6 @@ export function ProfilePage() {
     setEditing(null);
   };
 
-  // The Edit button of a card; hidden while a card is being edited
   const editButton = (section: Section) =>
     editing === null && (
       <button type="button" className="btn btn--small" onClick={() => startEdit(section)}>
@@ -103,7 +92,6 @@ export function ProfilePage() {
       </button>
     );
 
-  // Cancel and Save under the card being edited
   const actions = (
     <div className={styles.actions}>
       <button type="button" className="btn" onClick={() => setEditing(null)}>
@@ -115,11 +103,9 @@ export function ProfilePage() {
     </div>
   );
 
-  // One lasting question with its answers as small tiles (edit mode)
   const factEdit = ({ check, question }: FactQuestion) => {
     const config = ASSESSMENTS_BY_KEY[check];
     const value = factValue(question, draft);
-    // Takes the answer off again ("Not answered")
     const clear = () =>
       setDraft((p) => {
         const { [question.fact!]: _, ...facts } = p.facts;
@@ -149,7 +135,6 @@ export function ProfilePage() {
     );
   };
 
-  // One lasting question with its saved answer (read mode)
   const factRead = ({ check, question }: FactQuestion) => {
     const config = ASSESSMENTS_BY_KEY[check];
     const value = factValue(question, profile);
@@ -176,7 +161,6 @@ export function ProfilePage() {
             {editButton('about')}
           </div>
 
-          {/* Read view and edit view have different heights; the card grows and shrinks smoothly between them */}
           <SmoothHeight>
             {editing === 'about' ? (
               <DraftProfileProvider draft={draft} onChange={setDraft}>

@@ -6,7 +6,6 @@ import type { ResultEntry } from '../models/results-log';
 const diabetes = ASSESSMENTS_BY_KEY.diabetes;
 const [low, , high] = diabetes.tiers;
 
-// A saved history entry for the diabetes check
 const entry = (total: number, tierKey: string): ResultEntry => ({
   id: 1,
   total,

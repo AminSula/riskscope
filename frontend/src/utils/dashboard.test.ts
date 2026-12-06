@@ -6,12 +6,10 @@ import { dueChecks } from './reminders';
 
 const now = new Date('2026-11-29T12:00:00');
 
-// One saved result, `daysAgo` days before now
 function entry(total: number, daysAgo: number): ResultEntry {
   return { total, tierKey: 'x', tierLabel: 'X', at: new Date(now.getTime() - daysAgo * 86_400_000).toISOString() };
 }
 
-// A results log from lists of results per check (newest first)
 function logOf(byKey: Record<string, ResultEntry[]>): ResultsLog {
   return Object.fromEntries(Object.entries(byKey).map(([k, h]) => [k, { latest: h[0], history: h }]));
 }

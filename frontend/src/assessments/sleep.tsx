@@ -31,7 +31,6 @@ const defaultForm: SleepForm = {
   apnea: '',
 };
 
-// Sleep habits over the last month. Texts: i18n/<lang>/sleep.ts
 const QUESTIONS: QuestionDef[] = [
   { field: 'hours', icon: 'clock', options: opts({ lt5: 3, '5-6': 2, '7-9': 0, gt9: 1 }) },
   { field: 'latency', icon: 'bed', options: opts({ lt15: 0, '15-30': 1, '30-60': 2, gt60: 3 }) },
@@ -42,11 +41,9 @@ const QUESTIONS: QuestionDef[] = [
   { field: 'screens', icon: 'phone', options: opts({ no: 0, yes: 1 }) },
   { field: 'caffeine', icon: 'coffee', options: opts({ no: 0, yes: 1 }) },
   { field: 'snoring', icon: 'lungs', options: opts({ no: 0, yes: 1, unknown: 0 }) },
-  // Only asked when you snore loudly
   { field: 'apnea', icon: 'lungs', options: opts({ no: 0, yes: 3 }), showIf: (f) => f.snoring === 'yes' },
 ];
 
-// Advice for the band, plus a sleep apnoea note
 function SleepAdvice({ tierKey, form, details, callout }: AdviceProps<SleepForm>) {
   const { t } = useTranslation();
   return (
@@ -64,8 +61,7 @@ export const sleep = defineAssessment<SleepForm>({
   defaultForm,
   questions: QUESTIONS,
   profileFields: [],
-  maxScore: 19, // 3 + 3 + 2 + 2 + 2 + 1 + 1 + 1 + 1 + 3
-  // Adds up the answers (skipped questions count 0)
+  maxScore: 19,
   computeTotal: (f, profile) => sumTilePoints(QUESTIONS, f, profile),
   tiers: [
     { key: 'good', max: 4, gaugeTier: 'low' },
@@ -73,7 +69,6 @@ export const sleep = defineAssessment<SleepForm>({
     { key: 'poor', max: Infinity, gaugeTier: 'high' },
   ],
   Advice: SleepAdvice,
-  // Picks tips that match the answers
   tips: (f) => [
     ...(f.hours === 'lt5' || f.hours === '5-6' ? ['hours'] : []),
     ...(f.schedule === 'no' ? ['schedule'] : []),

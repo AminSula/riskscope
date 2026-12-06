@@ -9,18 +9,13 @@ interface WizardReviewProps {
   engine: AssessmentEngine;
   steps: WizardStep[];
   answered: boolean[];
-  /** Ids of the answers that differ from where the check started. */
   changed: Set<string>;
-  /** Lasting answers taken from the profile (not listed, only counted). */
   knownCount: number;
-  /** Taking a saved check again: the page starts here, with the last answers filled in. */
   retaking: boolean;
-  /** Walks through the questions one page at a time. */
   onOneByOne: () => void;
   onBack: () => void;
 }
 
-// The last page before the result: every answer in a list; tap one to change it right there
 export function WizardReview({
   engine,
   steps,
@@ -33,7 +28,6 @@ export function WizardReview({
 }: WizardReviewProps) {
   const { t } = useTranslation();
   const missing = answered.filter((a) => !a).length;
-  // Only one answer is open for editing at a time
   const [openId, setOpenId] = useState<string | null>(null);
 
   // A changed answer can bring up a new question: open it right away so it gets answered

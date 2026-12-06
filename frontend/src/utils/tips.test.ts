@@ -33,7 +33,6 @@ describe('tip texts', () => {
     const { default: i18n } = await import('../i18n');
     const { ASSESSMENTS } = await import('../assessments');
     for (const a of ASSESSMENTS) {
-      // The worst answer to every question gives the most tips
       const form = Object.fromEntries(
         a.questions.map((q) => [q.field, [...q.options].sort((x, y) => y.points - x.points)[0].value]),
       );

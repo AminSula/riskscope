@@ -5,7 +5,6 @@ import { buildSteps, stepPoints } from '../../utils/assessment';
 import { pointsLabel, stepAnswer, stepPrompt } from '../../i18n/texts';
 import styles from './AnswerList.module.scss';
 
-// The answers a saved result is based on, read-only (to change one, take the check again)
 export function AnswerList({ engine }: { engine: AssessmentEngine }) {
   const { t } = useTranslation();
   const { units } = usePreferences();

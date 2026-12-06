@@ -8,17 +8,13 @@ import styles from './HomePage.module.scss';
 
 interface TodayCardProps {
   focus: Focus;
-  /** Tips from "My week" ticked today, and how many there are. */
   tipsDone: number;
   tipsTotal: number;
-  /** Checks due for a re-check, and the ones due this week. */
   due: DueCheck[];
   soon: SoonCheck[];
-  /** Re-check reminders are on (Settings). */
   reminders: boolean;
 }
 
-/** The colour of the focus label, by reason. */
 const TONE: Record<Focus['reason'], string> = {
   due: styles.toneModerate,
   high: styles.toneHigh,
@@ -27,14 +23,10 @@ const TONE: Record<Focus['reason'], string> = {
   allGood: styles.toneLow,
 };
 
-// The big card at the top: the one check worth doing today, how today's tips are going,
-// and under it any other check that is due (the focus check itself isn't listed twice)
 export function TodayCard({ focus, tipsDone, tipsTotal, due, soon, reminders }: TodayCardProps) {
   const { t } = useTranslation();
   const { config, reason } = focus;
-  // Every due check except the one already in focus
   const otherDue = due.filter((d) => d.config.key !== config.key);
-  // Every check due soon except the one already in focus
   const otherSoon = soon.filter((s) => s.config.key !== config.key);
 
   return (

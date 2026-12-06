@@ -23,14 +23,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.server.ResponseStatusException;
 
-/** ResultService with a mocked results table. */
 @ExtendWith(MockitoExtension.class)
 class ResultServiceTest {
 
     @Mock
     private ResultRepository results;
 
-    // A stored result with an id and a time, as the database would return it
     private static Result row(long id, String key, int total, String at) {
         Result r = new Result(1L, key, total, "low", "Low", null, null);
         ReflectionTestUtils.setField(r, "id", id);
