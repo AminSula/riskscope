@@ -1,0 +1,260 @@
+@use '../../styles/mixins' as *;
+
+// Phone: one column. Wide screen: About you left, Health background right
+.layout {
+  display: grid;
+  gap: var(--sp-5);
+  align-items: start;
+  max-width: 1040px;
+}
+
+// Wide screen: both cards full width; About you's lines and the background's checks in two columns
+@media (min-width: 1100px) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-7);
+  }
+
+  .groups {
+    columns: 2;
+    column-gap: var(--sp-7);
+  }
+
+  .groups {
+    margin-top: var(--sp-4);
+  }
+
+  .groups .group {
+    break-inside: avoid;
+    margin: 0 0 var(--sp-4);
+  }
+}
+
+.card {
+  @include surface;
+  padding: var(--sp-5);
+  animation: page-in var(--motion-slow) both;
+
+  @include below(mobile) {
+    padding: var(--sp-4);
+  }
+}
+
+.heading {
+  font-size: var(--fs-lg);
+  font-weight: 650;
+}
+
+// Title (or intro) on the left, Edit on the right
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+
+  :global(.btn) {
+    flex: none;
+  }
+}
+
+// ---- Read mode: label and value per line ----
+.list {
+  display: grid;
+  margin: var(--sp-3) 0 0;
+}
+
+.item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--line);
+
+  dt {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--sp-2);
+    margin: 0;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.missing {
+  color: var(--faint);
+  font-weight: 500 !important;
+}
+
+// BMI band chip, tinted by its band
+.low {
+  background: var(--low-soft);
+  color: var(--low);
+}
+
+.moderate {
+  background: var(--moderate-soft);
+  color: var(--moderate);
+}
+
+.high {
+  background: var(--high-soft);
+  color: var(--high);
+}
+
+// Cancel and Save under a card being edited
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+
+  @include below(mobile) {
+    :global(.btn) {
+      flex: 1;
+    }
+  }
+}
+
+// One detail: a small label, then its answer
+.row {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4) 0;
+  border-top: 1px solid var(--line);
+
+  .cardHead + & {
+    margin-top: var(--sp-3);
+  }
+}
+
+.rowLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 650;
+
+  svg {
+    color: var(--low);
+  }
+}
+
+.options {
+  @include answer-grid;
+  // Smaller tiles than in a check, so short answers sit two by two on a phone
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+}
+
+// ---- Health background: a fold with a count ----
+.background {
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    .heading {
+      flex: 1;
+    }
+
+    > svg {
+      color: var(--muted);
+      transition: transform var(--motion);
+    }
+  }
+
+  &[open]:not([data-closing]) summary > svg {
+    transform: rotate(180deg);
+  }
+}
+
+.count {
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub {
+  margin-top: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+// The questions of one check under its name
+.group {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  @include eyebrow;
+
+  svg {
+    color: var(--brand);
+  }
+}
+
+.fact {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.factQuestion {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.value {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+// The question, with "Clear" on the right while editing
+.factHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+
+  > button {
+    flex: none;
+    font-size: var(--fs-xs);
+  }
+}
+
+.factPrompt {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+// Local copy of the page-in animation (see mixins)
+@include page-in-keyframes;

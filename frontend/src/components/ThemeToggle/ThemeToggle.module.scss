@@ -1,0 +1,85 @@
+// The springy curve both icons move on
+$spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+.toggle {
+  transition:
+    background-color var(--motion),
+    color var(--motion),
+    transform 160ms ease-out;
+
+  // Pressing the button pushes it in a little
+  &:active {
+    transform: scale(0.9);
+  }
+
+  svg {
+    overflow: visible;
+  }
+}
+
+// Every part turns around its own middle
+.sun,
+.core,
+.rays,
+.moon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.core,
+.rays,
+.moon {
+  transition:
+    transform 560ms $spring,
+    opacity 240ms ease;
+}
+
+// ----- Light theme: the moon is shown, the sun is packed away -----
+
+.toggle[data-theme='light'] {
+  .core {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .rays {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.3);
+  }
+
+  .moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    transition-delay: 90ms; // comes in just after the sun leaves
+  }
+}
+
+// ----- Dark theme: the sun is shown, the moon swings away -----
+
+.toggle[data-theme='dark'] {
+  .core {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 90ms;
+  }
+
+  .rays {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    transition-delay: 150ms; // the rays spread out last
+  }
+
+  .moon {
+    opacity: 0;
+    transform: rotate(70deg) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core,
+  .rays,
+  .moon {
+    transition: opacity 150ms ease;
+    transition-delay: 0ms !important;
+  }
+}

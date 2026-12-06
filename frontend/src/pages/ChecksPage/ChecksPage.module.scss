@@ -1,0 +1,38 @@
+@use '../../styles/mixins' as *;
+
+.group {
+  max-width: 900px;
+
+  @media (min-width: 1100px) {
+    max-width: none;
+  }
+
+  & + & {
+    margin-top: var(--sp-7);
+  }
+}
+
+.groupHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+
+  h2 {
+    font-size: var(--fs-lg);
+  }
+
+  p {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+}
+
+.count {
+  flex: none;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}

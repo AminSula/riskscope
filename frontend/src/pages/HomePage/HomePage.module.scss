@@ -1,0 +1,753 @@
+@use '../../styles/mixins' as *;
+
+// ---------- Header ----------
+
+.hello {
+  margin-bottom: var(--sp-5);
+
+  h1 {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-2xl);
+    letter-spacing: -0.025em;
+
+    @include below(mobile) {
+      font-size: var(--fs-xl);
+    }
+  }
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: var(--sp-2);
+  color: var(--muted);
+}
+
+// ---------- Layout ----------
+
+// Wide screen: the rings on the left; today's tips and the overall line on the right.
+// Narrower: one column, in the order of the page (tips, rings, overall line).
+.board {
+  display: grid;
+  grid-template-areas:
+    'tips'
+    'overview'
+    'trend';
+  gap: var(--sp-5);
+  align-items: start;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-areas:
+      'overview tips'
+      'overview trend';
+    grid-template-rows: auto 1fr;
+  }
+
+  > * {
+    display: grid;
+    min-width: 0;
+  }
+}
+
+.boardTips {
+  grid-area: tips;
+}
+
+.boardOverview {
+  grid-area: overview;
+}
+
+.boardTrend {
+  grid-area: trend;
+  align-self: start;
+}
+
+// Before the first check: the welcome, then a few other checks
+.welcomeLayout {
+  display: grid;
+  gap: var(--sp-6);
+  max-width: 900px;
+}
+
+// ---------- Shared card pieces ----------
+
+.card {
+  @include surface;
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  min-width: 0;
+
+  @include below(compact) {
+    padding: var(--sp-4);
+  }
+}
+
+// Title and one-line intro on the left, a link on the right
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-md);
+  }
+
+  p {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  > a {
+    flex: none;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+
+  h2 {
+    font-size: var(--fs-lg);
+  }
+
+  a {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+}
+
+// Which way a score moved: down is good
+.better {
+  color: var(--low);
+}
+
+.worse {
+  color: var(--high);
+}
+
+.same,
+.first {
+  color: var(--muted);
+}
+
+.better,
+.worse,
+.same,
+.first {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+// ---------- Today's focus ----------
+
+.today {
+  @include surface;
+  display: grid;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-5) var(--sp-6);
+
+  h2 {
+    margin-top: var(--sp-1);
+    font-size: var(--fs-xl);
+    letter-spacing: -0.02em;
+  }
+
+  @include below(mobile) {
+    padding: var(--sp-5);
+
+    h2 {
+      font-size: var(--fs-lg);
+    }
+  }
+}
+
+// Icon, text and button in one row; stacked on a phone
+.todayMain {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+
+  @include below(mobile) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--sp-4);
+  }
+}
+
+// The other due checks, under a thin line inside the focus card
+.dueBlock {
+  display: grid;
+  gap: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.dueTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.todayIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  color: var(--brand);
+
+  @include below(mobile) {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.todayText {
+  flex: 1;
+  min-width: 0;
+}
+
+.todayBody {
+  max-width: 56ch;
+  margin-top: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.focusLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--sp-2);
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.toneHigh {
+  background: var(--high-soft);
+  color: var(--high);
+}
+
+.toneModerate {
+  background: var(--moderate-soft);
+  color: var(--moderate);
+}
+
+.toneLow {
+  background: var(--low-soft);
+  color: var(--low);
+}
+
+.toneBrand {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.todayActions {
+  display: grid;
+  flex: none;
+  gap: var(--sp-2);
+  justify-items: end;
+
+  @include below(mobile) {
+    justify-items: stretch;
+  }
+}
+
+.tipsToday {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+// ---------- Due checks ----------
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--moderate-soft);
+  color: var(--moderate);
+  font-size: var(--fs-xs);
+}
+
+.dueList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dueRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--line);
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.dueIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.dueLate {
+  background: var(--moderate-soft);
+  color: var(--moderate);
+}
+
+.dueText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--fs-sm);
+
+  > span {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+}
+
+.dueWhenLate {
+  color: var(--moderate);
+  font-weight: 600;
+}
+
+.dueOff {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+
+  a {
+    font-weight: 600;
+  }
+}
+
+// ---------- Risk overview ----------
+
+.meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meter {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  height: 100%;
+  padding: var(--sp-3) var(--sp-2);
+  border-radius: var(--r-md);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  transition: background var(--motion);
+
+  &:hover {
+    background: var(--hover);
+  }
+
+  > :first-child {
+    margin-bottom: var(--sp-1);
+  }
+}
+
+// Phone: two compact tiles per row, a smaller ring on the left and the text beside it
+@include below(mobile) {
+  .meters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-1);
+  }
+
+  .meter {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--sp-2);
+    row-gap: 0;
+    padding: var(--sp-2);
+    text-align: left;
+
+    > :first-child {
+      grid-row: 1 / span 3;
+      width: 52px !important;
+      height: 52px !important;
+      margin-bottom: 0;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      strong {
+        font-size: 0.9rem;
+      }
+    }
+
+    // The change line sits left under the text, small
+    .better,
+    .worse,
+    .same,
+    .first {
+      align-items: flex-start;
+      text-align: left;
+
+      svg {
+        flex: none;
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+.meterName {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.meterTier {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+// ---------- Today's tips ----------
+
+// The lists and the "all done" line under the card's title
+.tipsBody {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.tipList {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tipTick {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--motion),
+    border-color var(--motion);
+
+  &:hover {
+    background: var(--hover);
+  }
+}
+
+.tickBox {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  transition:
+    background var(--motion),
+    border-color var(--motion);
+}
+
+.tipDone {
+  border-color: var(--line-strong);
+  background: var(--brand-tint);
+
+  .tickBox {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+
+  strong {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+}
+
+.tipText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--fs-sm);
+
+  > span {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+}
+
+.suggest {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+// The round + that adds a suggested tip to "My week"
+.addTip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color var(--motion),
+    color var(--motion);
+
+  &:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+}
+
+.suggestIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--brand);
+}
+
+.allDone {
+  color: var(--low);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+// ---------- Overall trend ----------
+
+.trendHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.trendValue {
+  font-size: var(--fs-xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.trendNote {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.trendChart {
+  display: block;
+  width: 100%;
+  height: 96px;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.trendArea {
+  fill: var(--brand);
+  opacity: 0.08;
+}
+
+.trendLine {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cross {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.trendAxis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(var(--sp-2) * -1);
+  color: var(--faint);
+  font-size: var(--fs-xs);
+}
+
+// ---------- Welcome (no results yet) ----------
+
+.welcome {
+  @include surface;
+  display: grid;
+  gap: var(--sp-5);
+  justify-items: start;
+  padding: var(--sp-6);
+
+  @include below(mobile) {
+    padding: var(--sp-5);
+
+    > a {
+      justify-self: stretch;
+    }
+  }
+}
+
+.welcomeHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+
+  h2 {
+    font-size: var(--fs-xl);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    max-width: 52ch;
+    margin-top: var(--sp-1);
+    color: var(--muted);
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    gap: var(--sp-1);
+    align-content: start;
+    padding: var(--sp-4);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    font-size: var(--fs-sm);
+  }
+
+  // Phone: one compact row per step, icon on the left
+  @include below(mobile) {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: var(--sp-3);
+    }
+
+    .stepIcon {
+      flex: none;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 0;
+    }
+  }
+}
+
+.stepText {
+  display: grid;
+  gap: 2px;
+
+  > span {
+    color: var(--muted);
+  }
+}
+
+.stepIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--sp-2);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--brand);
+}
+
+.stepNumber {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 700;
+}

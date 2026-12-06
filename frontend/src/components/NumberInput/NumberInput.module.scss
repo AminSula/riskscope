@@ -1,0 +1,81 @@
+@use '../../styles/mixins' as *;
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.pair {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+// The input with its unit inside, on the right
+.box {
+  display: flex;
+  align-items: center;
+  width: 160px;
+  min-height: var(--control);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition:
+    border-color var(--motion),
+    box-shadow var(--motion);
+
+  .pair & {
+    width: 104px;
+  }
+
+  &:focus-within {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+
+  .invalid & {
+    border-color: var(--high);
+    box-shadow: 0 0 0 3px var(--high-soft);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 var(--sp-3);
+    border: 0;
+    background: transparent;
+    font-size: var(--fs-md);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+
+    &::placeholder {
+      color: var(--faint);
+    }
+  }
+}
+
+.unit {
+  padding-right: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.hint {
+  color: var(--high);
+  font-size: var(--fs-xs);
+  animation: appear var(--motion-pop) both;
+}
+
+// Slides in softly instead of popping up
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

@@ -1,0 +1,117 @@
+@use '../../styles/mixins' as *;
+
+.box {
+  position: relative;
+}
+
+// The row with the avatar and name; the whole row opens the menu
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-2);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: inherit;
+  text-align: left;
+  transition: background-color var(--motion);
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--hover);
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  display: grid;
+  color: var(--faint);
+  transition: transform var(--motion);
+}
+
+.up {
+  transform: rotate(180deg);
+}
+
+// The menu opens upwards, above the user row
+.menu {
+  @include surface;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--sp-2));
+  left: 0;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-2);
+  box-shadow: var(--shadow-lg);
+  transform-origin: bottom center;
+  animation: menu-in var(--motion-pop) both;
+}
+
+// Closing: the same move played backwards
+.closing {
+  animation: menu-out var(--motion-pop) both;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--r-sm, 8px);
+  background: none;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+
+  &:hover {
+    background: var(--hover);
+  }
+
+  svg {
+    color: var(--muted);
+  }
+}

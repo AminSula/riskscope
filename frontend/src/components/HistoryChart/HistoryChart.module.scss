@@ -1,0 +1,23 @@
+.history {
+  margin: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
+.caption {
+  margin-top: 8px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}

@@ -1,0 +1,120 @@
+// Design tokens: every colour, size and motion value in the app comes from here,
+// so the light and dark themes only differ in this file.
+
+:root {
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  // Type scale
+  --fs-xs: 0.8125rem; // 13px
+  --fs-sm: 0.875rem; // 14px
+  --fs-md: 1rem; // 16px
+  --fs-lg: 1.25rem; // 20px
+  --fs-xl: 1.75rem; // 28px
+  --fs-2xl: 2.25rem; // 36px
+
+  // Space (4px grid)
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  // Radius
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  // Motion
+  --motion: 180ms ease-out;
+  --motion-slow: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  // Opening and closing (folds, menus, dialogs). Keep the 220ms equal to MOTION_MS in utils/motion.ts
+  --motion-fold: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-pop: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  // Height of buttons and inputs (bigger on phones for easy tapping)
+  --control: 44px;
+  --sidebar-w: 248px;
+}
+
+// Light: a pure white page; cards are white too, set apart by a thin border
+:root,
+:root.theme-light {
+  color-scheme: light;
+  --paper: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --raised: #ffffff; // the chosen part of a toggle
+  --ink: #18181b;
+  --muted: #61616b;
+  --faint: #a1a1aa;
+  --line: rgb(0 0 0 / 8%);
+  --line-strong: rgb(0 0 0 / 15%);
+  --hover: rgb(0 0 0 / 4%);
+  --backdrop: rgb(0 0 0 / 45%);
+
+  --brand: #0f766e;
+  --brand-hover: #0d625b;
+  --brand-ink: #ffffff;
+  // Tints stay neutral grey, so no surface takes on a green shade
+  --brand-soft: rgb(0 0 0 / 5%);
+  --brand-tint: #fafafa; // a "chosen" card
+  --hairline-start: rgb(0 0 0 / 10%);
+  --glow: rgb(0 0 0 / 3%);
+  --ring: rgb(15 118 110 / 18%); // focus ring around an input
+
+  --low: #15803d;
+  --low-soft: #dcfce7;
+  --moderate: #b45309;
+  --moderate-soft: #fef3c7;
+  --high: #b91c1c;
+  --high-soft: #fee2e2;
+
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 5%);
+  --shadow-md: 0 6px 18px rgb(0 0 0 / 7%);
+  --shadow-lg: 0 12px 36px rgb(0 0 0 / 12%);
+}
+
+// Dark: a pure black page with near-black cards
+:root.theme-dark {
+  color-scheme: dark;
+  --paper: #000000;
+  --surface: #0f0f11;
+  --surface-2: #1c1c1f;
+  --raised: #34343a;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #6b6b73;
+  --line: rgb(255 255 255 / 9%);
+  --line-strong: rgb(255 255 255 / 17%);
+  --hover: rgb(255 255 255 / 5%);
+  --backdrop: rgb(0 0 0 / 70%);
+
+  --brand: #2dd4bf;
+  --brand-hover: #5eead4;
+  --brand-ink: #042f2e;
+  --brand-soft: rgb(255 255 255 / 8%);
+  --brand-tint: #17171a;
+  --hairline-start: rgb(255 255 255 / 14%);
+  --glow: rgb(255 255 255 / 3%);
+  --ring: rgb(45 212 191 / 22%);
+
+  --low: #86efac;
+  --low-soft: rgb(134 239 172 / 12%);
+  --moderate: #fcd34d;
+  --moderate-soft: rgb(252 211 77 / 12%);
+  --high: #fca5a5;
+  --high-soft: rgb(252 165 165 / 12%);
+
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 60%);
+  --shadow-md: 0 6px 18px rgb(0 0 0 / 60%);
+  --shadow-lg: 0 12px 36px rgb(0 0 0 / 70%);
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --control: 48px;
+  }
+}

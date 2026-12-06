@@ -1,0 +1,36 @@
+@use '../../styles/mixins' as *;
+
+// Answers on the left, the result on the right (it stays in view while you scroll)
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--sp-6);
+  align-items: start;
+}
+
+.resultCol {
+  position: sticky;
+  top: var(--sp-5);
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.answersCol {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+// Narrower screens: one column, result first
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: var(--sp-5);
+  }
+
+  .resultCol,
+  .answersCol {
+    position: static;
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

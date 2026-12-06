@@ -1,0 +1,55 @@
+.svg {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 6px auto 0;
+  overflow: visible;
+}
+
+.track {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.zone {
+  fill: none;
+  stroke-width: 5;
+  opacity: 0.35;
+  transition: opacity 300ms ease;
+}
+
+.current {
+  opacity: 1;
+}
+
+.fill {
+  fill: none;
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.tick {
+  font-size: 11px;
+  fill: var(--muted);
+  font-family: var(--font);
+}
+
+.knob {
+  fill: var(--surface);
+  stroke-width: 4;
+}
+
+.value {
+  font-family: var(--font);
+  font-weight: 750;
+  font-size: 56px;
+  letter-spacing: -0.04em;
+}
+
+.caption {
+  font-size: 13px;
+  fill: var(--muted);
+  font-family: var(--font);
+}

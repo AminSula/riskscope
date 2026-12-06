@@ -1,0 +1,85 @@
+.chart {
+  position: relative;
+  margin: 0;
+  color: var(--brand);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.axis {
+  fill: var(--faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.area {
+  animation: fade-in 600ms 300ms both;
+}
+
+// The line draws itself from left to right
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  opacity: 0.7;
+  animation: draw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.dot {
+  stroke: var(--surface);
+  stroke-width: 2;
+  transition: r 160ms ease;
+  animation: fade-in 300ms both;
+  pointer-events: none;
+}
+
+.guide {
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+// The small box over the point under the mouse
+.tip {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  gap: 1px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 12px));
+  pointer-events: none;
+
+  span {
+    color: var(--muted);
+  }
+}

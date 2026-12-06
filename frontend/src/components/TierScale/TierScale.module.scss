@@ -1,0 +1,28 @@
+.scale {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  width: 100%;
+}
+
+.zone {
+  height: 100%;
+  &:first-child {
+    border-radius: 4px 0 0 4px;
+  }
+  &:last-of-type {
+    border-radius: 0 4px 4px 0;
+  }
+}
+
+.marker {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
+  transform: translateX(-50%);
+}

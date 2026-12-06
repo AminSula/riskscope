@@ -1,0 +1,4 @@
+// Global styles only: design tokens, base element styles and the shared classes every page uses.
+// Component styles live next to each component in a *.module.scss file.
+@use 'tokens';
+@use 'base';

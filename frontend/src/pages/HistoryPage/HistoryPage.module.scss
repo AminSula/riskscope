@@ -1,0 +1,410 @@
+@use '../../styles/mixins' as *;
+
+// A few small numbers across the top (ones at 0 are left out)
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-3);
+  max-width: 900px;
+  margin-bottom: var(--sp-6);
+
+  // As wide as the two columns of cards below
+  @media (min-width: 1100px) {
+    max-width: none;
+  }
+
+  // Phone: one slim row of pills instead of big tiles
+  @include below(mobile) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-5);
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px var(--sp-3) 6px 6px;
+      border-radius: 999px;
+
+      strong {
+        font-size: var(--fs-md);
+      }
+
+      > span:last-child {
+        font-size: var(--fs-xs);
+      }
+    }
+
+    .statIcon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+    }
+  }
+}
+
+.stat {
+  @include surface;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2px var(--sp-3);
+  padding: var(--sp-4);
+  animation: page-in var(--motion-slow) both;
+
+  strong {
+    font-size: var(--fs-xl);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  > span:last-child {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+
+  .better & {
+    background: var(--low-soft);
+    color: var(--low);
+  }
+
+  .worse & {
+    background: var(--high-soft);
+    color: var(--high);
+  }
+}
+
+.listTitle {
+  margin-bottom: var(--sp-4);
+  font-size: var(--fs-lg);
+}
+
+// The time range of one check's chart, small and right above it
+.range {
+  justify-self: start;
+
+  button {
+    min-height: 30px;
+    padding: 0 var(--sp-3);
+    font-size: var(--fs-xs);
+  }
+}
+
+// One column of check cards; two side by side on a wide screen
+.list {
+  display: grid;
+  align-items: start;
+  gap: var(--sp-4);
+  max-width: 900px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+
+// One card per check
+.card {
+  @include surface;
+  display: grid;
+  padding: var(--sp-5);
+  scroll-margin-top: var(--sp-5);
+  animation: page-in var(--motion-slow) both;
+
+  @include below(compact) {
+    padding: var(--sp-4);
+  }
+}
+
+// The check the user came from is outlined for a moment
+.focus {
+  animation: focus-ring 1.8s ease-out both;
+}
+
+@keyframes focus-ring {
+  from {
+    box-shadow: 0 0 0 3px var(--brand);
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: calc(-1 * var(--sp-2));
+  padding: var(--sp-2);
+  width: calc(100% + 2 * var(--sp-2));
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion);
+
+  &:hover {
+    background: var(--hover);
+  }
+}
+
+.spark {
+  flex: none;
+  color: var(--faint);
+
+  // No room in a phone row or a half-width card; the chart inside shows the same line
+  @include below(mobile) {
+    display: none;
+  }
+
+  @media (min-width: 1100px) {
+    display: none;
+  }
+}
+
+.chevron {
+  display: grid;
+  flex: none;
+  color: var(--faint);
+  transition: transform var(--motion-slow);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.collapseInner {
+  display: grid;
+  gap: var(--sp-4);
+  // Room for the first child to sit below the header when open
+  > :first-child {
+    margin-top: var(--sp-4);
+  }
+}
+
+.openCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--brand);
+}
+
+.headText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+
+  // Phone, and the half-width cards on a wide screen: fill the first line (icon and chevron take the rest),
+  // so the trend pill wraps below
+  @include below(mobile) {
+    flex-basis: calc(100% - 40px - 18px - 2 * var(--sp-3));
+  }
+
+  @media (min-width: 1100px) {
+    flex-basis: calc(100% - 40px - 18px - 2 * var(--sp-3));
+  }
+}
+
+.name {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.now {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+// "4 points better" / "3 points worse" / "No change"
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+
+  // Phone and half-width cards: the pill drops under the name, so the row never runs past the card
+  @include below(mobile) {
+    order: 1;
+    margin-left: calc(40px + var(--sp-3));
+    padding: 2px 10px;
+    font-size: var(--fs-xs);
+  }
+
+  @media (min-width: 1100px) {
+    order: 1;
+    margin-left: calc(40px + var(--sp-3));
+    padding: 2px 10px;
+    font-size: var(--fs-xs);
+  }
+
+  &.better {
+    background: var(--low-soft);
+    color: var(--low);
+  }
+
+  &.worse {
+    background: var(--high-soft);
+    color: var(--high);
+  }
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+// First → latest, under the chart
+.compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+
+  strong {
+    color: var(--ink);
+  }
+}
+
+.details {
+  border-top: 1px solid var(--line);
+  padding-top: var(--sp-3);
+
+  summary {
+    width: fit-content;
+    color: var(--brand);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  > :global(.btn) {
+    margin-top: var(--sp-3);
+  }
+}
+
+.rows {
+  display: grid;
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  // Phone: two lines, date and delete on top, band and points under them
+  @include below(mobile) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'date date delete'
+      'chip points points';
+    gap: 4px var(--sp-2);
+    padding: var(--sp-2) 0;
+
+    .date {
+      grid-area: date;
+    }
+
+    :global(.chip) {
+      grid-area: chip;
+    }
+
+    .points {
+      grid-area: points;
+      min-width: 0;
+      text-align: left;
+    }
+
+    :global(.icon-button) {
+      grid-area: delete;
+    }
+  }
+}
+
+.date {
+  flex: 1;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.points {
+  min-width: 92px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  @include surface;
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  max-width: 520px;
+  padding: var(--sp-7) var(--sp-5);
+  color: var(--muted);
+  text-align: center;
+}
+
+.error {
+  margin-bottom: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--high-soft);
+  color: var(--high);
+  font-size: var(--fs-sm);
+}
+
+// Local copy of the page-in animation (see mixins)
+@include page-in-keyframes;

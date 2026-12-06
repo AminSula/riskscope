@@ -1,0 +1,40 @@
+.note {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+// Question on the left, answer on the right; one per row
+.list {
+  display: grid;
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-2) 0;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-sm);
+  }
+
+  strong {
+    flex: none;
+    max-width: 45%;
+    text-align: right;
+  }
+}
+
+.prompt {
+  color: var(--muted);
+}
+
+// "+2 points" after an answer
+.points {
+  display: block;
+  color: var(--faint);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}

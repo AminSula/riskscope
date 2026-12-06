@@ -1,0 +1,73 @@
+@use '../../styles/mixins' as *;
+
+.dialog {
+  @include surface;
+  width: min(440px, calc(100vw - 32px));
+  padding: var(--sp-5);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+
+  &[open] {
+    animation: pop-in var(--motion-pop) both;
+  }
+
+  &::backdrop {
+    background: var(--backdrop);
+    animation: fade-in var(--motion-pop) both;
+  }
+
+  // Closing: the box sinks and fades, and the dark layer fades with it
+  &[data-closing] {
+    animation: pop-out var(--motion-pop) both;
+    pointer-events: none;
+  }
+
+  &[data-closing]::backdrop {
+    animation: fade-out var(--motion-pop) both;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.title {
+  font-size: var(--fs-lg);
+}
+
+.body {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}

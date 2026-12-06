@@ -1,0 +1,68 @@
+@use '../../styles/mixins' as *;
+
+.page {
+  display: grid;
+  gap: var(--sp-4);
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: var(--sp-7) var(--sp-5);
+}
+
+// A grey bar with a light sweeping across it
+.block {
+  border-radius: var(--r-md);
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--hover) 40%, var(--surface-2) 80%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.title {
+  width: 40%;
+  height: 34px;
+}
+
+.line {
+  width: 65%;
+  height: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+.card {
+  height: 120px;
+  border-radius: var(--r-lg);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  min-height: 60vh;
+  padding: var(--sp-5);
+  color: var(--muted);
+  text-align: center;
+}
+
+.errorIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}

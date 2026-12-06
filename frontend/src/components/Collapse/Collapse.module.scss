@@ -1,0 +1,19 @@
+// Opens by growing from 0 to its natural height (the grid row goes from 0fr to 1fr)
+.collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--motion-fold),
+    opacity var(--motion-fold);
+}
+
+.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+}

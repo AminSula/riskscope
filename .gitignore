@@ -1,0 +1,35 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+target/
+coverage/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.p12
+*.jks
+
+# Local Spring config overrides (keep real passwords here, not in application.properties)
+application-local.properties
+application-local.yml
+
+# IDE and editor settings
+.idea/
+*.iml
+.vscode/
+
+# OS and logs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+
+# Office lock files
+~$*

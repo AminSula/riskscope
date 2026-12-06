@@ -1,0 +1,60 @@
+@use '../../styles/mixins' as *;
+
+.card {
+  @include surface;
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  animation: page-in var(--motion-slow) both;
+
+  @include below(mobile) {
+    padding: var(--sp-4);
+  }
+}
+
+.head {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  margin-bottom: var(--sp-3);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
+
+  .answered & {
+    background: var(--low-soft);
+    color: var(--low);
+  }
+}
+
+.text {
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.prompt {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.helper {
+  margin-top: var(--sp-1);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.body {
+  @include answer-grid;
+}

@@ -1,0 +1,74 @@
+// Plain black-on-white layout for paper and PDF
+.report {
+  color: #000;
+  font-size: 11pt;
+  line-height: 1.5;
+
+  h1 {
+    margin: 12pt 0 4pt;
+    font-size: 18pt;
+  }
+
+  h2,
+  h3 {
+    margin: 14pt 0 6pt;
+    font-size: 12pt;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.2em;
+  }
+
+  // Tips keep their own list style from ResultPanel; flatten the coloured boxes for paper
+  li {
+    background: none !important;
+    padding: 0 !important;
+  }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8pt;
+  border-bottom: 1px solid #ccc;
+  color: #444;
+  font-size: 9pt;
+}
+
+.score {
+  font-size: 12pt;
+}
+
+.advice {
+  break-inside: avoid;
+}
+
+.answers {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+
+  th,
+  td {
+    padding: 4pt 6pt;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    width: 65%;
+    font-weight: 400;
+    color: #333;
+  }
+
+  td {
+    font-weight: 600;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}

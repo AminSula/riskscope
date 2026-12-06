@@ -1,0 +1,247 @@
+@use '../../styles/mixins' as *;
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+}
+
+.topbar {
+  display: none;
+}
+
+// A floating card on the left, a little away from the window edges
+.sidebar {
+  @include surface;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  margin: var(--sp-3) 0 var(--sp-3) var(--sp-3);
+  padding: var(--sp-5) var(--sp-3) var(--sp-3);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.sidebarHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-2);
+}
+
+.close {
+  display: none;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// The highlight that slides to the active link
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: var(--r-md);
+  background: var(--brand-soft);
+  transition:
+    transform var(--motion-slow),
+    height var(--motion-slow);
+  pointer-events: none;
+}
+
+.link {
+  position: relative; // above the indicator
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--r-md);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--motion),
+    color var(--motion);
+
+  &:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+
+  &[aria-current='page'] {
+    background: transparent;
+    color: var(--brand);
+    font-weight: 600;
+  }
+}
+
+.linkText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--moderate-soft);
+  color: var(--moderate);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+// The user menu sits at the bottom
+.foot {
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--line);
+}
+
+.main {
+  position: relative; // holds the language and theme buttons
+  min-width: 0;
+  overflow-y: auto;
+}
+
+// Language and theme buttons in the top right corner; they scroll away with the page
+.quick {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-5);
+  z-index: 2;
+}
+
+.topbarEnd {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.mainInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--sp-7) var(--sp-7) 80px;
+}
+
+.offline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin: var(--sp-3) var(--sp-5) 0;
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--moderate-soft);
+  color: var(--moderate);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.scrim {
+  display: none;
+}
+
+// ---------- phones and small tablets: the sidebar becomes a drawer ----------
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    width: min(300px, 86vw);
+    margin: var(--sp-2);
+    transform: translateX(calc(-100% - var(--sp-4)));
+    transition:
+      transform var(--motion-slow),
+      box-shadow var(--motion-slow);
+  }
+
+  .open {
+    transform: none;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .close {
+    display: inline-grid;
+  }
+
+  // On phones the buttons live in the top bar instead
+  .quick {
+    display: none;
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: block;
+    background: var(--backdrop);
+    animation: fade-in var(--motion-pop) both;
+  }
+
+  // Fades out while the menu slides away (it can't be tapped then)
+  .scrimClosing {
+    animation: fade-out var(--motion-pop) both;
+    pointer-events: none;
+  }
+
+  .mainInner {
+    padding: var(--sp-5) var(--sp-4) 64px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+// ---------- print: only the page content ----------
+@media print {
+  .shell {
+    display: block;
+    height: auto;
+  }
+
+  .main {
+    overflow: visible;
+  }
+
+  .mainInner {
+    max-width: none;
+    padding: 0;
+  }
+}

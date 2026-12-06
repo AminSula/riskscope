@@ -1,0 +1,108 @@
+@use '../../styles/mixins' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--paper);
+}
+
+// Logo on the left, language and theme on the right
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+
+  @include below(compact) {
+    padding: var(--sp-3) var(--sp-4);
+  }
+}
+
+.panel {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: var(--sp-5) var(--sp-4) var(--sp-7);
+
+  @include below(mobile) {
+    place-items: start center;
+    padding-top: var(--sp-5);
+  }
+}
+
+.box {
+  width: min(360px, 100%);
+  animation: page-in var(--motion-slow) both;
+
+  :global(.segmented) {
+    display: flex;
+    margin-top: var(--sp-5);
+  }
+}
+
+// Mascot, title and one short line, centred
+.hello {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  margin-top: var(--sp-3);
+  font-size: var(--fs-xl);
+}
+
+.tagline {
+  margin-top: var(--sp-1);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+}
+
+.help {
+  color: var(--faint);
+  font-size: var(--fs-xs);
+  animation: appear var(--motion-pop) both;
+}
+
+.error {
+  animation: appear var(--motion-pop) both;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--high-soft);
+  color: var(--high);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+// Slides in softly instead of popping up
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+// Local copy of the page-in animation (see mixins)
+@include page-in-keyframes;

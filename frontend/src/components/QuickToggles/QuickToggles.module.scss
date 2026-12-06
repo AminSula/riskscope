@@ -1,0 +1,16 @@
+// Two icon buttons in a small rounded pill
+.quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+
+  :global(.icon-button) {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-pill);
+  }
+}

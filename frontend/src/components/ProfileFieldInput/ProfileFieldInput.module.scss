@@ -1,0 +1,37 @@
+.bmi {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-height: var(--control);
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.bmiLabel {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.bmiValue {
+  font-size: var(--fs-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+// One class per tone; the component picks styles[category.tone]
+.low {
+  background: var(--low-soft);
+  color: var(--low);
+}
+
+.moderate {
+  background: var(--moderate-soft);
+  color: var(--moderate);
+}
+
+.high {
+  background: var(--high-soft);
+  color: var(--high);
+}

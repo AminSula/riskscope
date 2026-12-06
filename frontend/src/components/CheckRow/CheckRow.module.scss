@@ -1,0 +1,186 @@
+@use '../../styles/mixins' as *;
+
+// One check as a wide row: icon, name and description, result chip and ring
+.check {
+  @include surface;
+  @include hover-lift;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  color: inherit;
+  text-decoration: none;
+
+  @include below(compact) {
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+  }
+}
+
+.checkIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--brand);
+
+  @include below(compact) {
+    display: none;
+  }
+}
+
+.checkText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.checkName {
+  font-weight: 650;
+}
+
+.checkDesc {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include below(mobile) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+}
+
+.when {
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: var(--fs-xs);
+}
+
+// Trend words take the band colours: better is green, worse is red
+.better {
+  color: var(--low);
+  font-weight: 600;
+}
+
+.worse {
+  color: var(--high);
+  font-weight: 600;
+}
+
+.same {
+  color: var(--muted);
+}
+
+.checkResult {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-4);
+
+  :global(.chip) {
+    @include below(mobile) {
+      display: none;
+    }
+  }
+}
+
+.start {
+  color: var(--brand);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+
+  @include below(mobile) {
+    display: none;
+  }
+}
+
+.chevron {
+  color: var(--faint);
+  transition: transform var(--motion);
+
+  .check:hover & {
+    transform: translateX(3px);
+    color: var(--ink);
+  }
+
+  @include below(compact) {
+    display: none;
+  }
+}
+
+.due {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--moderate);
+  font-weight: 600;
+}
+
+// A list of rows, one per line
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Wide screen grid: 3 or 2 cards per row
+@media (min-width: 1100px) {
+  .cols3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cols2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .list > li {
+    display: grid;
+  }
+
+  // A card: icon and result on top, the text underneath
+  .tile {
+    display: grid;
+    grid-template-areas:
+      'icon result'
+      'text text';
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    gap: var(--sp-3);
+    padding: var(--sp-5);
+
+    .checkIcon {
+      grid-area: icon;
+    }
+
+    .checkText {
+      grid-area: text;
+    }
+
+    .checkResult {
+      grid-area: result;
+      justify-content: flex-end;
+      gap: var(--sp-3);
+    }
+
+    .checkDesc {
+      white-space: normal;
+    }
+
+    .chevron {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,83 @@
+// Shared mixins. Use in a component with:  @use '../../styles/mixins' as *;
+@use 'sass:map';
+
+$breakpoints: (
+  tablet: 1024px,
+  mobile: 768px,
+  compact: 480px,
+);
+
+// Styles for screens narrower than a named breakpoint: @include below(mobile) { ... }
+@mixin below($name) {
+  @media (max-width: #{map.get($breakpoints, $name) - 0.02px}) {
+    @content;
+  }
+}
+
+// 1px border that fades from a hint of the brand colour to the neutral hairline
+@mixin gradient-hairline($fill: var(--surface)) {
+  border: 1px solid transparent;
+  background:
+    linear-gradient($fill, $fill) padding-box,
+    linear-gradient(135deg, var(--hairline-start), var(--line)) border-box;
+}
+
+// The white card every panel sits on (padding is added by the caller)
+@mixin surface {
+  @include gradient-hairline;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+// Lifts a clickable card a little on hover
+@mixin hover-lift {
+  transition:
+    transform var(--motion),
+    box-shadow var(--motion);
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+  }
+}
+
+// Small uppercase label above a group
+@mixin eyebrow {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// Answers side by side in small tiles, as many per row as fit; a row of number boxes takes the full width
+@mixin answer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: var(--sp-2);
+
+  > :global(.measure) {
+    grid-column: 1 / -1;
+  }
+}
+
+// Question cards in columns: two side by side on a wide screen, one on a phone
+@mixin card-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+// Adds this file's own copy of the soft "rise and fade in" used by `animation: page-in`.
+// CSS modules rename animation names per file, so a module must define the keyframes itself to use them.
+@mixin page-in-keyframes {
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}

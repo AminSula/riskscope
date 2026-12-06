@@ -1,0 +1,309 @@
+@use '../../styles/mixins' as *;
+
+.wizard {
+  max-width: 640px;
+}
+
+// The intro and review are one calm card
+.panel {
+  @include surface;
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-md);
+  animation: panel-in var(--motion-slow) both;
+
+  @include below(compact) {
+    padding: var(--sp-5) var(--sp-4);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+// ---- Question pages: counter and a thin progress bar ----
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+
+.count {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--brand);
+    transition: width 0.5s ease;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+
+  :global(.btn) {
+    gap: var(--sp-2);
+  }
+}
+
+.hint {
+  margin-top: var(--sp-4);
+  color: var(--faint);
+  font-size: var(--fs-xs);
+
+  @media (hover: none), (max-width: 700px) {
+    display: none;
+  }
+}
+
+// ---- Intro ----
+.introHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.introTitle {
+  font-size: 1.5rem;
+}
+
+.introMeta {
+  margin-top: var(--sp-1);
+  color: var(--muted);
+}
+
+.how {
+  display: grid;
+  gap: var(--sp-3);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  svg {
+    flex: none;
+    color: var(--brand);
+  }
+}
+
+.known {
+  margin-top: var(--sp-5);
+  padding: var(--sp-4);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+
+  h3 {
+    font-size: var(--fs-md);
+  }
+
+  p {
+    margin-top: var(--sp-1);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--sp-3);
+    margin: var(--sp-4) 0 0;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+}
+
+.knownFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+
+.askAgain {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand);
+  }
+}
+
+// ---- Review ----
+.review {
+  display: grid;
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+// One answer; tap it and the editor slides open underneath
+.item {
+  border-top: 1px solid var(--line);
+  animation: item-in var(--motion-fold) both;
+
+  &:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.itemHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3) var(--sp-2);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion);
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--surface-2);
+    }
+  }
+}
+
+.itemOpen .itemHead {
+  background: var(--surface-2);
+}
+
+// "Edit" at the end of the row (a close cross while open)
+.edit {
+  flex: none;
+  color: var(--brand);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+// Small mark after an answer that differs from last time
+.changed {
+  margin-left: var(--sp-2);
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-pill);
+  background: var(--brand-tint);
+  color: var(--brand);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.editor {
+  padding: var(--sp-2) var(--sp-2) var(--sp-4);
+}
+
+.editorInputs {
+  @include answer-grid;
+}
+
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+.reviewNumber {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.missing .reviewNumber {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.missing strong {
+  color: var(--faint);
+  font-weight: 500;
+}
+
+.reviewText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.reviewPrompt {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.reviewNote {
+  margin-top: var(--sp-3);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+// "Back to my result" under the review buttons
+.backLink {
+  margin-top: var(--sp-3);
+  text-align: center;
+}
+
+// "+2 points" after an answer on the review
+.reviewPoints {
+  margin-left: var(--sp-2);
+  color: var(--faint);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}

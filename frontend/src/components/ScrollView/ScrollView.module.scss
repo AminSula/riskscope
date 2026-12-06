@@ -1,0 +1,61 @@
+@use '../../styles/mixins' as *;
+
+// One quiet card with the answers as a numbered list
+.panel {
+  @include surface;
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+  justify-items: start;
+}
+
+.title {
+  font-size: var(--fs-lg);
+}
+
+.sub {
+  margin-top: var(--sp-1);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.list {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.prompt {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
